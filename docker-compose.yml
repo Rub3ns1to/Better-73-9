@@ -1,0 +1,12 @@
+services:
+  better-than-73-9:
+    build: .
+    container_name: better-than-73-9
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${APP_PORT:-8003}:${APP_PORT:-8003}"
+    environment:
+      APP_PORT: ${APP_PORT:-8003}
+    restart: unless-stopped

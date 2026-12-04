@@ -1,0 +1,107 @@
+# Better than 73-9
+
+Juego web de baloncesto NBA en el que drafteas un quinteto titular histórico por franquicia y década (desde 1980 hasta hoy) para superar el récord de **73-9** de los Golden State Warriors 2015-16 en temporada regular y derrotarlos después en unas Finales al mejor de 7 con crónicas en periódico retro (*The Courtside Chronicle*).
+
+> **Estado actual:** Fase 0 — Esqueleto funcional (API base, landing bilingüe ES/EN, tests y contenedor Docker en el puerto `8003`).
+
+---
+
+## Requisitos
+
+- **Con Docker:** Docker y Docker Compose.
+- **En local:** Python 3.12+ (probado también con 3.13).
+
+## Arranque rápido con Docker (1 comando)
+
+```bash
+docker compose up --build
+```
+
+Abre `http://localhost:8003` en tu navegador. No hace falta crear `.env` para arrancar (aunque puedes copiar `.env.example` a `.env` si quieres configurar `OPENROUTER_API_KEY`).
+
+## Desarrollo en local
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+python -m backend.main
+# o bien con recarga automática:
+uvicorn backend.main:app --host 0.0.0.0 --port 8003 --reload
+```
+
+### Ejecutar tests
+
+```bash
+pytest -q
+```
+
+---
+
+## Estructura de carpetas
+
+```text
+better-than-73-9/
+├── backend/
+│   ├── main.py              # App FastAPI + servidor de archivos estáticos
+│   ├── config.py            # Configuración tipada (.env)
+│   ├── api/routes.py        # Endpoints /api/*
+│   ├── services/            # Motores de juego, ML y cronista (fases 1-6)
+│   └── data/                # Configuración estática (franchises.json, bosses.json)
+├── data/
+│   ├── raw/                 # CSV crudos de Kaggle (no versionados)
+│   └── processed/           # Dataset agregado por jugador × franquicia × década
+├── ml/
+│   ├── models/              # Modelos entrenados (.joblib)
+│   └── reports/             # Métricas e informes de entrenamiento
+├── frontend/
+│   ├── index.html           # Landing / SPA (Tailwind CDN + Google Fonts)
+│   ├── css/app.css          # Estética oscura NBA + teaser de prensa retro
+│   ├── js/                  # Módulos ES (i18n.js, main.js, ...)
+│   └── i18n/                # Diccionarios es.json y en.json
+├── tests/                   # Tests automatizados con pytest
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+└── requirements.txt
+```
+
+---
+
+## Diseño técnico y decisiones cerradas
+
+- **Fuente de datos:** *NBA Stats (1947-present)* de Sumitro Datta en Kaggle (basado en Basketball-Reference). Se filtra exclusivamente NBA desde la temporada **1979-80** (`season >= 1980`) hasta la actualidad; la década se calcula como `floor(season_end_year / 10) * 10` (los 80 cubren 1979-80 a 1988-89). En traspasos se usan las filas por equipo (descartando totales `TOT` / `2TM` / `3TM`).
+- **Unidad drafteable:** `jugador × franquicia × década` con las medias reales de su etapa en ese equipo (sin promediar su carrera entera en otros clubes). Entran todos los jugadores que superen el mínimo de partidos fijado en Fase 1.
+- **Ruleta de 2 fases sin comodines:** primero franquicia y después década válida para esa franquicia. **Sin comodín de re-giro** para mantener la dificultad del reto; solo se vuelve a girar automáticamente si no queda ningún candidato válido para las posiciones libres.
+- **Quinteto sin banquillo:** se elige 1 titular por posición (`PG`, `SG`, `SF`, `PF`, `C`).
+- **Machine Learning experto:**
+  - *Perfiles de estilo:* `GaussianMixture` sobre métricas normalizadas por temporada sobre todo el histórico 1980-hoy.
+  - *Modelo de encaje supervisado:* `Gradient Boosting` entrenado sobre temporadas reales de equipos usando **toda la rotación ponderada por minutos** para predecir el Net Rating real (excluyendo `BPM`, `WS` y `VORP` como entradas para evitar fuga de información) y calcular explicaciones por ablación.
+- **Simulación Montecarlo:** proyección de 82 partidos (5.000 temporadas para distribución; ≥74-8 otorga factor cancha) y Finales al mejor de 7 con formato `2-2-1-1-1` (10.000 series para probabilidades previas).
+- **Jefes modulares:** definidos en `bosses.json` (Warriors 2015-16 `73-9` y Warriors 2016-17 modo pesadilla desbloqueable).
+- **Bilingüe ES/EN:** detección automática por `navigator.language`, selector en cabecera y persistencia en `localStorage`. La cabecera *The Courtside Chronicle* permanece siempre en inglés.
+- **Cronista retro:** OpenRouter con salida JSON validada y modo fallback mediante plantillas dinámicas locales.
+
+---
+
+## Roadmap por fases
+
+- **Fase 0:** Esqueleto FastAPI, Docker en puerto `8003`, landing i18n ES/EN y tests de salud. *(Actual)*
+- **Fase 1:** Pipeline de limpieza y agregación `jugador × franquicia × década`, `franchises.json` y `bosses.json`.
+- **Fase 2:** Pipeline ML de perfiles (`GaussianMixture`) y modelo experto de encaje (`Gradient Boosting`).
+- **Fase 3:** Motor de química, Net Rating, matchup contra jefes y simulación Montecarlo calibrada.
+- **Fase 4:** Acto 1 en frontend (ruleta animada, cartas de jugador, slots, medidor de química en vivo).
+- **Fase 5:** Actos 2 y 3 (temporada regular, histograma, Finales partido a partido).
+- **Fase 6:** *The Courtside Chronicle* (plantillas fallback, OpenRouter estricto, maquetación retro y descarga PNG).
+- **Fase 7:** Modo Pesadilla (GSW 2016-17), pulido visual y pruebas completas.
+
+---
+
+## Créditos y aviso
+
+- Estadísticas históricas procedentes de **Basketball-Reference** recopiladas en Kaggle por **Sumitro Datta** (*NBA Stats 1947-present*).
+- Proyecto educativo y de portfolio sin ánimo de lucro. **No utiliza logos oficiales ni marcas registradas de la NBA ni de sus franquicias.**

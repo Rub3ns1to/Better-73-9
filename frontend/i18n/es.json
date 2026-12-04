@@ -1,0 +1,59 @@
+{
+  "header": {
+    "tagline": "Simulador histórico NBA · 1980s hasta hoy"
+  },
+  "health": {
+    "checking": "Comprobando servidor...",
+    "online": "Servidor activo",
+    "offline": "Servidor sin conexión"
+  },
+  "hero": {
+    "badge": "Proyecto Portfolio · ASIR + IA & Big Data",
+    "subtitle": "Draftea un quinteto titular histórico por franquicia y década desde los 80 hasta hoy, supera el récord de 73-9 en temporada regular y derrota a los Golden State Warriors en unas Finales al mejor de 7 con crónicas en periódico retro.",
+    "cta": "Empezar draft",
+    "coming_soon": "Próximamente",
+    "phase_note": "Fase 0: esqueleto operativo en puerto 8003"
+  },
+  "status": {
+    "server_label": "API FastAPI",
+    "data_label": "Dataset NBA",
+    "chronicler_label": "Cronista",
+    "offline": "Sin respuesta",
+    "data_ready": "Procesado y listo",
+    "data_pending": "Pendiente de CSV (Fase 1)",
+    "chronicler_openrouter": "OpenRouter activo",
+    "chronicler_fallback": "Plantillas locales"
+  },
+  "teaser": {
+    "edition": "EDICIÓN ESPECIAL · PREVIEW",
+    "price": "PRECIO: $0.50",
+    "headline": "¿Puede un quinteto de leyenda tumbar al mejor 73-9 de la historia?",
+    "deck": "Cinco titulares elegidos al azar entre franquicias y décadas desde 1980 pondrán a prueba la química de vestuario frente al small-ball de Oakland.",
+    "box_title": "Motor Montecarlo",
+    "box_detail": "82 partidos + Finales 2-2-1-1-1 con datos reales.",
+    "ml_title": "Modelo Experto ML",
+    "ml_detail": "Arquetipos y encaje aprendidos de rotaciones reales."
+  },
+  "acts": {
+    "title": "El reto en 3 actos",
+    "subtitle": "Construye química real: cinco MVPs sin encaje no garantizan ganar a un equipo equilibrado.",
+    "act1": {
+      "badge": "Acto 1",
+      "title": "El Draft de la Ruleta",
+      "desc": "Gira la ruleta de franquicia y década sin comodines. Elige un titular por posición con sus medias reales en ese equipo y vigila la química."
+    },
+    "act2": {
+      "badge": "Acto 2",
+      "title": "Temporada de 82 partidos",
+      "desc": "El motor estima el Net Rating con el modelo experto y simula 82 partidos. Si alcanzas 74-8 o más, te llevas el factor cancha en las Finales."
+    },
+    "act3": {
+      "badge": "Acto 3",
+      "title": "Finales y Portada Retro",
+      "desc": "Serie al mejor de 7 frente a los Warriors 2015-16 (y modo pesadilla 2016-17). Al cerrar la serie, descarga la portada de The Courtside Chronicle."
+    }
+  },
+  "footer": {
+    "disclaimer": "Datos históricos inspirados en Basketball-Reference vía Kaggle. Sin logos ni marcas registradas oficiales."
+  }
+}

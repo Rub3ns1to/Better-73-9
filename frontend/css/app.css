@@ -1,0 +1,68 @@
+:root {
+  --paper-cream: #f4ebd9;
+  --paper-edge: #e7dac0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: "Oswald", sans-serif;
+}
+
+.font-gothic {
+  font-family: "UnifrakturMaguntia", serif;
+}
+
+.font-headline {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+
+.arena-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(245, 158, 11, 0.14), transparent 42%),
+    radial-gradient(circle at 84% 22%, rgba(56, 189, 248, 0.10), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(234, 88, 12, 0.08), transparent 48%);
+}
+
+.chronicle-teaser {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 96, 62, 0.03) 0px,
+      rgba(120, 96, 62, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at top left, var(--paper-cream), var(--paper-edge));
+  box-shadow:
+    0 20px 45px -15px rgba(0, 0, 0, 0.75),
+    inset 0 0 28px rgba(120, 90, 45, 0.14);
+}
+
+.act-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.act-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.lang-btn {
+  color: #94a3b8;
+}
+
+.lang-btn.active {
+  background-color: #f59e0b;
+  color: #020617;
+}

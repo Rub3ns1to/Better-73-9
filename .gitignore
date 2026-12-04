@@ -1,0 +1,21 @@
+# Entorno virtual y dependencias
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*$py.class
+.pytest_cache/
+
+# Variables de entorno y secretos
+.env
+.env.local
+
+# CSV crudos de Kaggle (no se versionan por tamaño)
+data/raw/*.csv
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

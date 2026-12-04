@@ -1,0 +1,59 @@
+{
+  "header": {
+    "tagline": "NBA Historical Simulator · 1980s to Today"
+  },
+  "health": {
+    "checking": "Checking server...",
+    "online": "Server online",
+    "offline": "Server offline"
+  },
+  "hero": {
+    "badge": "Portfolio Project · Systems Admin + AI & Big Data",
+    "subtitle": "Draft a historic starting five by franchise and decade from the 1980s to today, beat the 73-9 regular-season record, and dethrone the Golden State Warriors in a Best-of-7 Finals covered by a retro sports newspaper.",
+    "cta": "Start draft",
+    "coming_soon": "Coming soon",
+    "phase_note": "Phase 0: working skeleton on port 8003"
+  },
+  "status": {
+    "server_label": "FastAPI API",
+    "data_label": "NBA Dataset",
+    "chronicler_label": "Chronicler",
+    "offline": "No response",
+    "data_ready": "Processed & ready",
+    "data_pending": "Awaiting CSVs (Phase 1)",
+    "chronicler_openrouter": "OpenRouter active",
+    "chronicler_fallback": "Local templates"
+  },
+  "teaser": {
+    "edition": "SPECIAL EDITION · PREVIEW",
+    "price": "PRICE: $0.50",
+    "headline": "Can a hand-picked legends lineup dethrone the 73-9 juggernaut?",
+    "deck": "Five starters spun across franchises and decades since 1980 will test true lineup chemistry against Oakland's small-ball barrage.",
+    "box_title": "Monte Carlo Engine",
+    "box_detail": "82 games + 2-2-1-1-1 Finals from real team data.",
+    "ml_title": "Expert ML Model",
+    "ml_detail": "Player styles and fit learned from real rotations."
+  },
+  "acts": {
+    "title": "The 3-Act Challenge",
+    "subtitle": "Build real chemistry: five ball-dominant MVPs do not automatically beat a cohesive squad.",
+    "act1": {
+      "badge": "Act 1",
+      "title": "The Franchise Wheel Draft",
+      "desc": "Spin franchise and decade with no respins. Pick one starter per position using their exact stint averages and track live fit."
+    },
+    "act2": {
+      "badge": "Act 2",
+      "title": "82-Game Regular Season",
+      "desc": "The expert model projects Net Rating and runs an 82-game season. Reach 74-8 or better to lock in Finals home-court advantage."
+    },
+    "act3": {
+      "badge": "Act 3",
+      "title": "Finals & Retro Front Page",
+      "desc": "Best-of-7 clash against the 2015-16 Warriors (plus unlockable 2016-17 nightmare boss). Export your front page of The Courtside Chronicle."
+    }
+  },
+  "footer": {
+    "disclaimer": "Historical stats sourced from Basketball-Reference via Kaggle. No official team logos or trademarks used."
+  }
+}
