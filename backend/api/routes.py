@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from fastapi import APIRouter, HTTPException, Query
 
 from backend.config import get_settings
 from backend.schemas import (
+    ArchetypeMeta,
     BossInfo,
     DatasetSummary,
     FranchiseInfo,
@@ -24,6 +27,18 @@ def _is_data_ready() -> bool:
     if not processed_dir.exists():
         return False
     return all((processed_dir / name).is_file() for name in REQUIRED_DATA_FILES)
+
+
+def _are_models_ready() -> bool:
+    """Comprueba que existan los modelos ML entrenados y los arquetipos."""
+    settings = get_settings()
+    models_dir = settings.resolved_models_dir
+    processed_dir = settings.resolved_processed_data_dir
+    return (
+        (models_dir / "style_gmm.joblib").is_file()
+        and (models_dir / "team_fit_model.joblib").is_file()
+        and (processed_dir / "archetypes.json").is_file()
+    )
 
 
 def _require_repo():
@@ -46,6 +61,7 @@ async def health_check() -> dict[str, object]:
         "version": settings.app_version,
         "port": settings.app_port,
         "data_ready": _is_data_ready(),
+        "models_ready": _are_models_ready(),
         "chronicler": "openrouter" if settings.has_openrouter_api_key else "fallback",
     }
 
@@ -81,6 +97,7 @@ async def search_players(
     franchise: str | None = None,
     decade: int | None = None,
     position: Position | None = None,
+    archetype: str | None = None,
     q: str | None = None,
     limit: int = Query(50, ge=1, le=200),
 ) -> PlayerListResponse:
@@ -90,6 +107,7 @@ async def search_players(
         franchise=franchise,
         decade=decade,
         position=position,
+        archetype=archetype,
         q=q,
         limit=limit,
     )
@@ -114,3 +132,23 @@ async def get_dataset_summary() -> DatasetSummary:
     if summary is None:
         raise HTTPException(status_code=404, detail="Resumen del dataset no disponible.")
     return summary
+
+
+@router.get("/ml/archetypes", response_model=list[ArchetypeMeta], tags=["ml"])
+async def list_ml_archetypes() -> list[ArchetypeMeta]:
+    """Devuelve los 8 arquetipos tácticos descubiertos por el modelo de estilos."""
+    repo = _require_repo()
+    return repo.list_archetypes()
+
+
+@router.get("/ml/report", tags=["ml"])
+async def get_ml_report() -> dict[str, Any]:
+    """Devuelve métricas y diagnóstico de los modelos ML entrenados."""
+    repo = _require_repo()
+    report = repo.get_ml_report()
+    if report is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Reporte ML no disponible. Ejecuta: python -m ml.train_models",
+        )
+    return report

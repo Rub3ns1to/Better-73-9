@@ -1,0 +1,450 @@
+{
+  "generated_at": "2026-12-04T19:35:49.873780+00:00",
+  "style_gmm": {
+    "rotation_rows_used": 17222,
+    "total_player_season_rows": 23513,
+    "silhouette_sample_4000": 0.1161,
+    "bic": 412516.3,
+    "aic": 411097.3,
+    "pca_explained_variance_ratio": [
+      0.4012,
+      0.1943
+    ],
+    "centroids": {
+      "interior_big": {
+        "usg_percent": -0.219,
+        "ast_percent": -0.766,
+        "ast_to_usg": -0.742,
+        "r_3par": -0.839,
+        "x3p_per_100_poss": -0.797,
+        "f_tr": 0.467,
+        "orb_percent": 1.011,
+        "drb_percent": 0.9,
+        "stl_percent": -0.583,
+        "blk_percent": 0.848,
+        "tov_percent": 0.027
+      },
+      "three_and_d": {
+        "usg_percent": -0.179,
+        "ast_percent": -0.529,
+        "ast_to_usg": -0.496,
+        "r_3par": 1.173,
+        "x3p_per_100_poss": 1.127,
+        "f_tr": -0.756,
+        "orb_percent": -0.556,
+        "drb_percent": -0.439,
+        "stl_percent": -0.231,
+        "blk_percent": -0.412,
+        "tov_percent": -0.812
+      },
+      "floor_general": {
+        "usg_percent": -0.061,
+        "ast_percent": 1.609,
+        "ast_to_usg": 1.793,
+        "r_3par": -0.067,
+        "x3p_per_100_poss": -0.232,
+        "f_tr": -0.076,
+        "orb_percent": -0.831,
+        "drb_percent": -0.785,
+        "stl_percent": 0.86,
+        "blk_percent": -0.66,
+        "tov_percent": 1.041
+      },
+      "rim_protector": {
+        "usg_percent": -0.809,
+        "ast_percent": -0.709,
+        "ast_to_usg": -0.476,
+        "r_3par": -1.446,
+        "x3p_per_100_poss": -1.343,
+        "f_tr": 1.403,
+        "orb_percent": 1.863,
+        "drb_percent": 1.366,
+        "stl_percent": -0.285,
+        "blk_percent": 1.452,
+        "tov_percent": 0.957
+      },
+      "shooting_creator": {
+        "usg_percent": -0.046,
+        "ast_percent": 1.071,
+        "ast_to_usg": 1.178,
+        "r_3par": 1.395,
+        "x3p_per_100_poss": 1.29,
+        "f_tr": -0.665,
+        "orb_percent": -1.047,
+        "drb_percent": -0.954,
+        "stl_percent": 0.406,
+        "blk_percent": -0.757,
+        "tov_percent": 0.252
+      },
+      "versatile_hub": {
+        "usg_percent": 0.697,
+        "ast_percent": 0.749,
+        "ast_to_usg": 0.506,
+        "r_3par": -0.461,
+        "x3p_per_100_poss": -0.363,
+        "f_tr": 0.625,
+        "orb_percent": 0.382,
+        "drb_percent": 1.051,
+        "stl_percent": 0.365,
+        "blk_percent": 0.551,
+        "tov_percent": 0.445
+      },
+      "two_way_wing": {
+        "usg_percent": -0.021,
+        "ast_percent": -0.404,
+        "ast_to_usg": -0.39,
+        "r_3par": -0.199,
+        "x3p_per_100_poss": -0.304,
+        "f_tr": -0.102,
+        "orb_percent": 0.011,
+        "drb_percent": -0.098,
+        "stl_percent": 0.07,
+        "blk_percent": -0.182,
+        "tov_percent": -0.3
+      },
+      "volume_scorer": {
+        "usg_percent": 0.913,
+        "ast_percent": 0.576,
+        "ast_to_usg": 0.194,
+        "r_3par": 0.264,
+        "x3p_per_100_poss": 0.554,
+        "f_tr": -0.07,
+        "orb_percent": -0.724,
+        "drb_percent": -0.642,
+        "stl_percent": 0.253,
+        "blk_percent": -0.557,
+        "tov_percent": -0.285
+      }
+    },
+    "stint_counts": {
+      "floor_general": 849,
+      "shooting_creator": 573,
+      "volume_scorer": 735,
+      "three_and_d": 1204,
+      "two_way_wing": 1318,
+      "versatile_hub": 204,
+      "interior_big": 1753,
+      "rim_protector": 340
+    },
+    "spot_checks": [
+      {
+        "stint_id": "curryst01_GSW_2010s",
+        "label": "Stephen Curry (GSW 2010s)",
+        "archetype": "shooting_creator",
+        "confidence": 0.973,
+        "top2": [
+          {
+            "archetype": "shooting_creator",
+            "prob": 0.973
+          },
+          {
+            "archetype": "volume_scorer",
+            "prob": 0.027
+          }
+        ]
+      },
+      {
+        "stint_id": "jordami01_CHI_1990s",
+        "label": "Michael Jordan (CHI 1990s)",
+        "archetype": "volume_scorer",
+        "confidence": 0.9764,
+        "top2": [
+          {
+            "archetype": "volume_scorer",
+            "prob": 0.9764
+          },
+          {
+            "archetype": "versatile_hub",
+            "prob": 0.0224
+          }
+        ]
+      },
+      {
+        "stint_id": "johnsma02_LAL_1980s",
+        "label": "Magic Johnson (LAL 1980s)",
+        "archetype": "floor_general",
+        "confidence": 0.9873,
+        "top2": [
+          {
+            "archetype": "floor_general",
+            "prob": 0.9873
+          },
+          {
+            "archetype": "versatile_hub",
+            "prob": 0.0127
+          }
+        ]
+      },
+      {
+        "stint_id": "greendr01_GSW_2010s",
+        "label": "Draymond Green (GSW 2010s)",
+        "archetype": "versatile_hub",
+        "confidence": 1.0,
+        "top2": [
+          {
+            "archetype": "versatile_hub",
+            "prob": 1.0
+          },
+          {
+            "archetype": "floor_general",
+            "prob": 0.0
+          }
+        ]
+      },
+      {
+        "stint_id": "jokicni01_DEN_2020s",
+        "label": "Nikola Jokić (DEN 2020s)",
+        "archetype": "versatile_hub",
+        "confidence": 1.0,
+        "top2": [
+          {
+            "archetype": "versatile_hub",
+            "prob": 1.0
+          },
+          {
+            "archetype": "floor_general",
+            "prob": 0.0
+          }
+        ]
+      },
+      {
+        "stint_id": "thompkl01_GSW_2010s",
+        "label": "Klay Thompson (GSW 2010s)",
+        "archetype": "three_and_d",
+        "confidence": 0.9844,
+        "top2": [
+          {
+            "archetype": "three_and_d",
+            "prob": 0.9844
+          },
+          {
+            "archetype": "volume_scorer",
+            "prob": 0.0147
+          }
+        ]
+      },
+      {
+        "stint_id": "goberru01_UTA_2010s",
+        "label": "Rudy Gobert (UTA 2010s)",
+        "archetype": "rim_protector",
+        "confidence": 0.9989,
+        "top2": [
+          {
+            "archetype": "rim_protector",
+            "prob": 0.9989
+          },
+          {
+            "archetype": "interior_big",
+            "prob": 0.0011
+          }
+        ]
+      },
+      {
+        "stint_id": "leonaka01_TOR_2010s",
+        "label": "Kawhi Leonard (TOR 2010s)",
+        "archetype": "two_way_wing",
+        "confidence": 0.557,
+        "top2": [
+          {
+            "archetype": "two_way_wing",
+            "prob": 0.557
+          },
+          {
+            "archetype": "volume_scorer",
+            "prob": 0.3219
+          }
+        ]
+      },
+      {
+        "stint_id": "gilgesh01_OKC_2020s",
+        "label": "Shai Gilgeous-Alexander (OKC 2020s)",
+        "archetype": "versatile_hub",
+        "confidence": 0.5086,
+        "top2": [
+          {
+            "archetype": "versatile_hub",
+            "prob": 0.5086
+          },
+          {
+            "archetype": "volume_scorer",
+            "prob": 0.4845
+          }
+        ]
+      }
+    ]
+  },
+  "team_fit": {
+    "team_seasons_total": 1314,
+    "temporal_split": {
+      "train_seasons": "1980-2018",
+      "train_count": 1074,
+      "test_seasons": "2019-2026",
+      "test_count": 240
+    },
+    "cv_5fold": {
+      "talent_baseline": {
+        "r2": 0.8399,
+        "mae": 1.551,
+        "rmse": 1.962
+      },
+      "expert_fit": {
+        "r2": 0.8681,
+        "mae": 1.408,
+        "rmse": 1.781
+      },
+      "r2_gain": 0.0282,
+      "mae_reduction": 0.143
+    },
+    "temporal_holdout": {
+      "talent_baseline": {
+        "r2": 0.8594,
+        "mae": 1.53,
+        "rmse": 1.924
+      },
+      "expert_fit": {
+        "r2": 0.8783,
+        "mae": 1.428,
+        "rmse": 1.79
+      },
+      "r2_gain": 0.0189,
+      "mae_reduction": 0.102
+    },
+    "held_out_teams": [
+      {
+        "label": "Oklahoma City Thunder 2024-25",
+        "actual_n_rtg": 12.8,
+        "predicted_expert_n_rtg": 7.8,
+        "predicted_talent_n_rtg": 6.8
+      },
+      {
+        "label": "Boston Celtics 2023-24",
+        "actual_n_rtg": 11.6,
+        "predicted_expert_n_rtg": 10.22,
+        "predicted_talent_n_rtg": 9.84
+      },
+      {
+        "label": "Cleveland Cavaliers 2024-25",
+        "actual_n_rtg": 9.5,
+        "predicted_expert_n_rtg": 7.02,
+        "predicted_talent_n_rtg": 6.96
+      },
+      {
+        "label": "Denver Nuggets 2022-23",
+        "actual_n_rtg": 3.4,
+        "predicted_expert_n_rtg": 4.27,
+        "predicted_talent_n_rtg": 4.46
+      },
+      {
+        "label": "Golden State Warriors 2021-22",
+        "actual_n_rtg": 5.6,
+        "predicted_expert_n_rtg": 4.36,
+        "predicted_talent_n_rtg": 3.69
+      }
+    ],
+    "top_gbr_importances": [
+      {
+        "feature": "w_per_z",
+        "importance": 0.6881
+      },
+      {
+        "feature": "w_trb100_z",
+        "importance": 0.0834
+      },
+      {
+        "feature": "drb_pct",
+        "importance": 0.0476
+      },
+      {
+        "feature": "w_r_ts",
+        "importance": 0.0442
+      },
+      {
+        "feature": "ts_x_spacing",
+        "importance": 0.0226
+      },
+      {
+        "feature": "w_stl100_z",
+        "importance": 0.0216
+      },
+      {
+        "feature": "w_pf100",
+        "importance": 0.0089
+      },
+      {
+        "feature": "two_way_def",
+        "importance": 0.0089
+      },
+      {
+        "feature": "perim_stl",
+        "importance": 0.0086
+      },
+      {
+        "feature": "w_ast100_z",
+        "importance": 0.0074
+      },
+      {
+        "feature": "ast_to_tov",
+        "importance": 0.0058
+      },
+      {
+        "feature": "w_x3pm_z",
+        "importance": 0.0049
+      },
+      {
+        "feature": "usg_std",
+        "importance": 0.0047
+      },
+      {
+        "feature": "arch_versatile_hub",
+        "importance": 0.0047
+      },
+      {
+        "feature": "orb_pct",
+        "importance": 0.0044
+      }
+    ],
+    "lineup_demos": [
+      {
+        "label": "GSW 2015-16 (73-9 titulares)",
+        "expert_n_rtg": 14.43,
+        "talent_only_n_rtg": 12.38,
+        "fit_delta": 2.05,
+        "shooters": 1.4,
+        "non_shooters": 2.2,
+        "high_usg": 1.4
+      },
+      {
+        "label": "OKC 2024-25 (68-14 titulares)",
+        "expert_n_rtg": 15.29,
+        "talent_only_n_rtg": 14.04,
+        "fit_delta": 1.25,
+        "shooters": 0.7,
+        "non_shooters": 2.2,
+        "high_usg": 1.4
+      },
+      {
+        "label": "Quinteto equilibrado All-Time",
+        "expert_n_rtg": 17.14,
+        "talent_only_n_rtg": 19.35,
+        "fit_delta": -2.22,
+        "shooters": 0.7,
+        "non_shooters": 2.2,
+        "high_usg": 2.8
+      },
+      {
+        "label": "5 estrellas alto uso (sin rol)",
+        "expert_n_rtg": 8.11,
+        "talent_only_n_rtg": 13.65,
+        "fit_delta": -5.54,
+        "shooters": 1.4,
+        "non_shooters": 2.2,
+        "high_usg": 3.5
+      }
+    ],
+    "feature_counts": {
+      "base_talent": 10,
+      "tactical_fit": 25,
+      "total": 35
+    }
+  }
+}

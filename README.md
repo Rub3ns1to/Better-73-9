@@ -2,7 +2,7 @@
 
 Juego web de baloncesto NBA en el que drafteas un quinteto titular histórico por franquicia y década (desde 1980 hasta hoy) para superar el récord de **73-9** de los Golden State Warriors 2015-16 en temporada regular y derrotarlos después en unas Finales al mejor de 7 con crónicas en periódico retro (*The Courtside Chronicle*).
 
-> **Estado actual:** Fase 1 — Pipeline de datos NBA (1980–hoy) y API de catálogo completados (puerto `8003`).
+> **Estado actual:** Fase 2 — Modelos ML de estilos de jugador (`GaussianMixture`) y encaje de equipo (`Ridge + Gradient Boosting`) entrenados e integrados en la API (puerto `8003`).
 
 ---
 
@@ -31,20 +31,24 @@ python -m venv .venv
 pip install -r requirements.txt
 # Regenerar el dataset procesado (requiere los CSV en data/raw/):
 python -m ml.build_dataset
+# Entrenar modelos ML de estilos y encaje de quintetos:
+python -m ml.train_models
 
 python -m backend.main
 # o bien con recarga automática:
 uvicorn backend.main:app --host 0.0.0.0 --port 8003 --reload
 ```
 
-### Endpoints disponibles (Fase 1)
+### Endpoints disponibles (Fases 1 y 2)
 
 - `GET /api/health` y `GET /api/meta`
 - `GET /api/franchises` (30 franquicias con décadas disponibles)
 - `GET /api/bosses` (equipos jefe modulares con sus estadísticas reales)
-- `GET /api/players` (filtros `franchise`, `decade`, `position`, `q`, `limit`)
+- `GET /api/players` (filtros `franchise`, `decade`, `position`, `archetype`, `q`, `limit`)
 - `GET /api/players/{stint_id}`
 - `GET /api/dataset/summary`
+- `GET /api/ml/archetypes` (catálogo de 8 arquetipos y conteo por perfil)
+- `GET /api/ml/report` (métricas CV/temporal y diagnóstico de los modelos ML)
 
 ### Ejecutar tests
 
@@ -103,8 +107,8 @@ better-than-73-9/
 ## Roadmap por fases
 
 - **Fase 0:** Esqueleto FastAPI, Docker en puerto `8003`, landing i18n ES/EN y tests de salud.
-- **Fase 1:** Pipeline de limpieza y agregación `jugador × franquicia × década`, configuración de franquicias/jefes y API de catálogo. *(Actual)*
-- **Fase 2:** Pipeline ML de perfiles (`GaussianMixture`) y modelo experto de encaje (`Gradient Boosting`).
+- **Fase 1:** Pipeline de limpieza y agregación `jugador × franquicia × década`, configuración de franquicias/jefes y API de catálogo.
+- **Fase 2:** Modelos ML de perfiles de estilo (`GaussianMixture`) y encaje de equipo (`Ridge + Gradient Boosting`) entrenados sobre las 1.314 rotaciones reales. *(Actual)*
 - **Fase 3:** Motor de química, Net Rating, matchup contra jefes y simulación Montecarlo calibrada.
 - **Fase 4:** Acto 1 en frontend (ruleta animada, cartas de jugador, slots, medidor de química en vivo).
 - **Fase 5:** Actos 2 y 3 (temporada regular, histograma, Finales partido a partido).

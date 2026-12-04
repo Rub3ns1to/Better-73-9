@@ -92,6 +92,10 @@ class PlayerStint(BaseModel):
     total_mp: int
     impact_score: float
     stats: PlayerStintStats
+    archetype: str | None = None
+    archetype_confidence: float | None = None
+    archetype_probs: dict[str, float] | None = None
+    pca: list[float] | None = None
 
 
 class PlayerListResponse(BaseModel):
@@ -181,3 +185,13 @@ class DatasetSummary(BaseModel):
     team_seasons_rows: int
     bosses_count: int
     all_combos_cover_all_positions: bool
+
+
+class ArchetypeMeta(BaseModel):
+    id: str
+    name_es: str
+    name_en: str
+    desc_es: str
+    desc_en: str
+    color: str
+    stints_count: int = 0
