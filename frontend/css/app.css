@@ -1,17 +1,18 @@
 :root {
-  --wb-navy: #0b2240;
-  --wb-navy-deep: #07172d;
-  --wb-orange: #e85d22;
-  --wb-orange-dark: #c94812;
-  --wb-gold: #f4b41a;
-  --court-ivory: rgba(255, 250, 240, 0.94);
-  --court-ink: #0e2038;
+  --wb-navy: #09203f;
+  --wb-navy-dark: #06152b;
+  --wb-red: #c9362b;
+  --wb-red-dark: #a6281f;
+  --wb-gold: #f5a60b;
+  --wb-gold-soft: #fde68a;
+  --court-wood: #e8cfa6;
+  --card-ivory: rgba(255, 251, 243, 0.94);
 }
 
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  color: var(--court-ink);
-  background-color: #e4bf7c;
+  color: var(--wb-navy);
+  background-color: var(--court-wood);
 }
 
 .font-display {
@@ -30,90 +31,143 @@ body {
   font-family: "Libre Baskerville", Georgia, serif;
 }
 
-/* Parquet NBA retro estilo Warriors "We Believe" (arce miel + líneas de pista) */
+/* Fondo de pista parquet retro Oakland "We Believe" */
 .hardwood-court {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-color: #e3bd78;
-  background-image:
-    /* Iluminación cálida de pabellón */
-    radial-gradient(circle at 50% 25%, rgba(255, 246, 224, 0.45), transparent 62%),
-    radial-gradient(circle at 50% 100%, rgba(168, 108, 38, 0.22), transparent 60%),
-    /* Vetas suaves de madera */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.38' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='120' filter='url(%23w)' opacity='0.08'/%3E%3C/svg%3E"),
-    /* Juntas verticales entre tablas del parquet */
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 138px,
-      rgba(122, 74, 24, 0.16) 138px,
-      rgba(122, 74, 24, 0.16) 140px
-    ),
-    /* Listones horizontales alternos de madera arce */
-    repeating-linear-gradient(
-      0deg,
-      rgba(241, 207, 144, 0.55) 0px,
-      rgba(241, 207, 144, 0.55) 26px,
-      rgba(125, 76, 26, 0.16) 26px,
-      rgba(125, 76, 26, 0.16) 27px,
-      rgba(220, 175, 102, 0.50) 27px,
-      rgba(220, 175, 102, 0.50) 53px,
-      rgba(125, 76, 26, 0.16) 53px,
-      rgba(125, 76, 26, 0.16) 54px,
-      rgba(232, 192, 122, 0.52) 54px,
-      rgba(232, 192, 122, 0.52) 80px,
-      rgba(125, 76, 26, 0.16) 80px,
-      rgba(125, 76, 26, 0.16) 81px
-    );
+  background-color: var(--court-wood);
+  background-image: url("/img/court-bg.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
 
-/* Marcas pintadas de media pista "We Believe" */
-.court-markings {
+.court-scrim {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.24;
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: min(1150px, 96vw) auto;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 720'%3E%3Crect x='24' y='24' width='1152' height='672' fill='none' stroke='%230b2240' stroke-width='8'/%3E%3Cline x1='600' y1='24' x2='600' y2='696' stroke='%230b2240' stroke-width='6'/%3E%3Ccircle cx='600' cy='360' r='118' fill='rgba(232,93,34,0.22)' stroke='%230b2240' stroke-width='7'/%3E%3Ccircle cx='600' cy='360' r='96' fill='none' stroke='%23f4b41a' stroke-width='4'/%3E%3Ccircle cx='600' cy='360' r='42' fill='rgba(11,34,64,0.16)' stroke='%23e85d22' stroke-width='5'/%3E%3Cpath d='M24,110 L170,110 A250,250 0 0,1 170,610 L24,610' fill='none' stroke='%230b2240' stroke-width='6'/%3E%3Cpath d='M1176,110 L1030,110 A250,250 0 0,0 1030,610 L1176,610' fill='none' stroke='%230b2240' stroke-width='6'/%3E%3Crect x='24' y='245' width='220' height='230' fill='rgba(11,34,64,0.12)' stroke='%23e85d22' stroke-width='5'/%3E%3Crect x='956' y='245' width='220' height='230' fill='rgba(11,34,64,0.12)' stroke='%23e85d22' stroke-width='5'/%3E%3C/svg%3E");
+  background: linear-gradient(
+    180deg,
+    rgba(9, 32, 63, 0.22) 0%,
+    rgba(255, 248, 232, 0.14) 50%,
+    rgba(201, 54, 43, 0.20) 100%
+  );
 }
 
+/* Cabecera estilo marcador retro tricolor */
 .scoreboard-header {
-  background: linear-gradient(180deg, var(--wb-navy) 0%, var(--wb-navy-deep) 100%);
-  border-bottom: 4px solid var(--wb-orange);
-  box-shadow: 0 6px 22px -6px rgba(7, 23, 45, 0.45);
+  background: linear-gradient(180deg, var(--wb-navy) 0%, var(--wb-navy-dark) 100%);
+  border-bottom: 4px solid var(--wb-red);
+  box-shadow:
+    inset 0 -3px 0 var(--wb-gold),
+    0 8px 24px -6px rgba(6, 21, 43, 0.55);
 }
 
-.court-card {
-  background: var(--court-ivory);
-  border: 2px solid rgba(11, 34, 64, 0.18);
+.header-ball-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 2px solid var(--wb-gold);
+  box-shadow: 0 4px 12px rgba(6, 21, 43, 0.55);
+  background-color: var(--wb-navy);
+}
+
+.header-ball-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+
+/* Balón protagonista con textura de cuero granulada */
+.basketball-medallion {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 3px solid var(--wb-gold);
+  background-color: var(--wb-navy);
   box-shadow:
-    0 12px 26px -12px rgba(61, 35, 8, 0.34),
-    0 2px 6px rgba(61, 35, 8, 0.12);
+    0 12px 24px -8px rgba(9, 32, 63, 0.55),
+    0 0 0 3px rgba(201, 54, 43, 0.85);
+}
+
+.basketball-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.16);
+  transition: transform 0.6s ease;
+}
+
+.basketball-medallion:hover img {
+  transform: scale(1.16) rotate(24deg);
+}
+
+.basketball-medallion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  box-shadow: inset 0 5px 10px rgba(255, 240, 210, 0.28), inset 0 -8px 14px rgba(6, 21, 43, 0.35);
+}
+
+/* Tarjetas luminosas sobre el parquet */
+.court-card {
+  position: relative;
+  background: var(--card-ivory);
+  border: 2px solid rgba(9, 32, 63, 0.22);
+  border-top: 5px solid var(--wb-navy);
+  box-shadow:
+    0 16px 32px -14px rgba(9, 32, 63, 0.38),
+    0 4px 10px -2px rgba(9, 32, 63, 0.14);
+}
+
+.arena-banner {
+  background: linear-gradient(90deg, var(--wb-navy) 0%, #102d54 100%);
+  border-left: 6px solid var(--wb-gold);
+  border-right: 6px solid var(--wb-red);
+  box-shadow: 0 12px 26px -12px rgba(9, 32, 63, 0.55);
 }
 
 .act-card {
-  background: var(--court-ivory);
-  border: 2px solid rgba(11, 34, 64, 0.18);
-  box-shadow: 0 12px 24px -12px rgba(61, 35, 8, 0.30);
+  background: var(--card-ivory);
+  border: 2px solid rgba(9, 32, 63, 0.20);
+  box-shadow: 0 14px 26px -12px rgba(9, 32, 63, 0.34);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .act-card:hover {
   transform: translateY(-3px);
-  border-color: var(--wb-orange);
-  box-shadow: 0 18px 32px -12px rgba(11, 34, 64, 0.28);
+  border-color: var(--wb-red);
+  box-shadow: 0 18px 34px -12px rgba(9, 32, 63, 0.42);
+}
+
+.act-card-navy {
+  border-top: 5px solid var(--wb-navy);
+}
+
+.act-card-red {
+  border-top: 5px solid var(--wb-red);
+}
+
+.act-card-gold {
+  border-top: 5px solid var(--wb-gold);
 }
 
 .lang-btn {
-  color: #cbd5e1;
+  color: #f8fafc;
 }
 
 .lang-btn.active {
-  background-color: var(--wb-orange);
-  color: #ffffff;
+  background-color: var(--wb-gold);
+  color: var(--wb-navy);
+  font-weight: 700;
 }

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 
 from backend.api.routes import router as api_router
@@ -17,6 +17,15 @@ def create_app() -> FastAPI:
         description="Draft histórico NBA por franquicia y década para superar el 73-9.",
         version=settings.app_version,
     )
+
+    @app.middleware("http")
+    async def no_cache_frontend(request: Request, call_next):
+        response = await call_next(request)
+        if request.method == "GET":
+            path = request.url.path
+            if path == "/" or path.startswith(("/css/", "/js/", "/i18n/")):
+                response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        return response
 
     app.include_router(api_router)
 
