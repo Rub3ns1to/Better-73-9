@@ -3,26 +3,27 @@
     "tagline": "Simulador histórico NBA · 1980s hasta hoy"
   },
   "health": {
-    "checking": "Comprobando servidor...",
-    "online": "Servidor activo",
-    "offline": "Servidor sin conexión"
+    "checking": "Comprobando...",
+    "online": "En línea",
+    "offline": "Sin conexión"
   },
   "hero": {
     "badge": "Proyecto Portfolio · ASIR + IA & Big Data",
     "subtitle": "Draftea un quinteto titular histórico por franquicia y década desde los 80 hasta hoy, supera el récord de 73-9 en temporada regular y derrota a los Golden State Warriors en unas Finales al mejor de 7 con crónicas en periódico retro.",
     "cta": "Empezar draft",
     "coming_soon": "Próximamente",
-    "phase_note": "Fase 4: Acto 1 (El Draft) ya jugable en el puerto 8003"
+    "phase_note": "Sin comodines · 30 franquicias · 1980–hoy"
   },
   "status": {
-    "server_label": "API FastAPI",
-    "data_label": "Dataset NBA",
-    "chronicler_label": "Cronista",
+    "server_label": "Catálogo histórico",
+    "server_value": "6.976 etapas · 30 equipos",
+    "data_label": "Motor de encaje",
+    "chronicler_label": "Objetivo final",
     "offline": "Sin respuesta",
-    "data_ready": "Procesado y listo",
-    "data_pending": "Pendiente de CSV (Fase 1)",
-    "chronicler_openrouter": "OpenRouter activo",
-    "chronicler_fallback": "Plantillas locales"
+    "data_ready": "1.314 rotaciones · 8 estilos",
+    "data_pending": "Cargando datos...",
+    "chronicler_openrouter": "74-8 + Anillo · IA activa",
+    "chronicler_fallback": "74-8 + Anillo vs GSW"
   },
   "teaser": {
     "edition": "EDICIÓN ESPECIAL · PREVIEW",

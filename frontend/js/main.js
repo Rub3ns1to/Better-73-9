@@ -37,8 +37,8 @@ function renderHealthState() {
   }
 
   dot.className = "h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]";
-  badgeText.textContent = `${t("health.online")} · :${lastHealthPayload.port}`;
-  serverEl.textContent = `OK (:${lastHealthPayload.port})`;
+  badgeText.textContent = t("health.online");
+  serverEl.textContent = t("status.server_value");
   dataEl.textContent = lastHealthPayload.data_ready
     ? t("status.data_ready")
     : t("status.data_pending");

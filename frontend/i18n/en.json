@@ -3,26 +3,27 @@
     "tagline": "NBA Historical Simulator · 1980s to Today"
   },
   "health": {
-    "checking": "Checking server...",
-    "online": "Server online",
-    "offline": "Server offline"
+    "checking": "Checking...",
+    "online": "Online",
+    "offline": "Offline"
   },
   "hero": {
     "badge": "Portfolio Project · Systems Admin + AI & Big Data",
     "subtitle": "Draft a historic starting five by franchise and decade from the 1980s to today, beat the 73-9 regular-season record, and dethrone the Golden State Warriors in a Best-of-7 Finals covered by a retro sports newspaper.",
     "cta": "Start draft",
     "coming_soon": "Coming soon",
-    "phase_note": "Phase 4: Act 1 (The Draft) now playable on port 8003"
+    "phase_note": "No respins · 30 franchises · 1980–today"
   },
   "status": {
-    "server_label": "FastAPI API",
-    "data_label": "NBA Dataset",
-    "chronicler_label": "Chronicler",
+    "server_label": "Historical Pool",
+    "server_value": "6,976 stints · 30 teams",
+    "data_label": "Lineup Fit Model",
+    "chronicler_label": "Ultimate Goal",
     "offline": "No response",
-    "data_ready": "Processed & ready",
-    "data_pending": "Awaiting CSVs (Phase 1)",
-    "chronicler_openrouter": "OpenRouter active",
-    "chronicler_fallback": "Local templates"
+    "data_ready": "1,314 rotations · 8 styles",
+    "data_pending": "Loading data...",
+    "chronicler_openrouter": "74-8 + Ring · Live AI",
+    "chronicler_fallback": "74-8 + Ring vs GSW"
   },
   "teaser": {
     "edition": "SPECIAL EDITION · PREVIEW",
