@@ -195,3 +195,198 @@ class ArchetypeMeta(BaseModel):
     desc_en: str
     color: str
     stints_count: int = 0
+
+
+# --- Fase 3: Draft, Química ML, Matchup y Montecarlo ---
+
+
+class DraftSpinRequest(BaseModel):
+    taken_stint_ids: list[str] = Field(default_factory=list)
+    taken_player_ids: list[str] = Field(default_factory=list)
+    open_positions: list[Position] = Field(
+        default_factory=lambda: ["PG", "SG", "SF", "PF", "C"]
+    )
+    used_combos: list[tuple[str, int]] = Field(default_factory=list)
+    seed: int | None = None
+
+
+class DraftSpinCandidate(BaseModel):
+    stint: PlayerStint
+    eligible_positions: list[Position]
+
+
+class DraftSpinResponse(BaseModel):
+    franchise: FranchiseInfo
+    decade: int
+    candidates: list[DraftSpinCandidate]
+    auto_respins: int
+    seed: int
+
+
+class DraftAutocompleteRequest(BaseModel):
+    current_slots: dict[Position, str] = Field(default_factory=dict)
+    seed: int | None = None
+
+
+class DraftAutocompleteResponse(BaseModel):
+    lineup: dict[Position, PlayerStint]
+    picks_meta: dict[str, dict[str, object]]
+    seed: int
+
+
+class LineupRequest(BaseModel):
+    lineup: dict[Position, str]
+    boss_id: str | None = None
+
+
+class PillarBreakdown(BaseModel):
+    key: str
+    label_es: str
+    label_en: str
+    delta_nr: float
+    score: float
+
+
+class TraitNote(BaseModel):
+    key: str
+    title_es: str
+    title_en: str
+    detail_es: str
+    detail_en: str
+
+
+class MatchupFactor(BaseModel):
+    threat_key: str
+    delta_nr: float
+    label_es: str
+    label_en: str
+    status: Literal["advantage", "neutral", "danger"]
+
+
+class MatchupAnalysis(BaseModel):
+    boss_id: str
+    boss_name: str
+    matchup_nr_delta: float
+    effective_nr: float
+    factors: list[MatchupFactor]
+    summary_es: str
+    summary_en: str
+
+
+class LineupEvaluation(BaseModel):
+    filled_slots: int
+    is_complete: bool
+    chemistry_score: float
+    chemistry_grade: str
+    projected_nr: float
+    ml_expert_nr: float
+    ml_talent_nr: float
+    ml_fit_delta: float
+    structural_adjustment: float
+    total_usage: float
+    effective_shooters: float
+    pillars: list[PillarBreakdown]
+    virtues: list[TraitNote]
+    weaknesses: list[TraitNote]
+    matchup: MatchupAnalysis | None = None
+
+
+class SeasonSimulateRequest(BaseModel):
+    lineup: dict[Position, str]
+    boss_id: str = "gsw-2016"
+    seed: int | None = None
+
+
+class HistogramBin(BaseModel):
+    wins: int
+    count: int
+
+
+class SeasonSimulateResponse(BaseModel):
+    seed: int
+    boss_id: str
+    boss_record_wins: int
+    target_wins_for_hca: int
+    projected_nr: float
+    wins: int
+    losses: int
+    win_pct: float
+    home_wins: int
+    home_losses: int
+    away_wins: int
+    away_losses: int
+    avg_pts_for: float
+    avg_pts_against: float
+    home_court_advantage: bool
+    beat_73_9: bool
+    n_simulations: int
+    expected_wins: float
+    wins_std: float
+    p_beat_boss_record: float
+    p_70_plus: float
+    p10: int
+    p50: int
+    p90: int
+    histogram: list[HistogramBin]
+
+
+class FinalsSimulateRequest(BaseModel):
+    lineup: dict[Position, str]
+    boss_id: str = "gsw-2016"
+    user_has_home_court: bool = False
+    seed: int | None = None
+
+
+class FinalsBoxscoreLine(BaseModel):
+    player_id: str
+    name: str
+    position: str
+    pts: float | int
+    reb: float | int
+    ast: float | int
+
+
+class FinalsGameResult(BaseModel):
+    game_number: int
+    home_team: Literal["user", "boss"]
+    user_score: int
+    boss_score: int
+    winner: Literal["user", "boss"]
+    ot_periods: int
+    series_user_wins: int
+    series_boss_wins: int
+    top_user_player: str
+    top_boss_player: str
+    user_boxscore: list[FinalsBoxscoreLine]
+    boss_boxscore: list[FinalsBoxscoreLine]
+    summary_es: str
+    summary_en: str
+
+
+class FinalsMvp(BaseModel):
+    player_id: str
+    name: str
+    team: Literal["user", "boss"]
+    ppg: float
+    rpg: float
+    apg: float
+
+
+class FinalsSimulateResponse(BaseModel):
+    seed: int
+    boss_id: str
+    boss_name: str
+    user_has_home_court: bool
+    user_effective_nr: float
+    boss_nr: float
+    user_series_win_prob: float
+    expected_series_length: float
+    outcome_probs: dict[str, float]
+    winner: Literal["user", "boss"]
+    user_wins: int
+    boss_wins: int
+    mvp: FinalsMvp
+    unlocked_boss_id: str | None = None
+    games: list[FinalsGameResult]
+    series_user_boxscore: list[FinalsBoxscoreLine]
+    series_boss_boxscore: list[FinalsBoxscoreLine]

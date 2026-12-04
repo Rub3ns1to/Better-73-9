@@ -12,7 +12,7 @@
     "subtitle": "Draftea un quinteto titular histórico por franquicia y década desde los 80 hasta hoy, supera el récord de 73-9 en temporada regular y derrota a los Golden State Warriors en unas Finales al mejor de 7 con crónicas en periódico retro.",
     "cta": "Empezar draft",
     "coming_soon": "Próximamente",
-    "phase_note": "Fase 0: esqueleto operativo en puerto 8003"
+    "phase_note": "Fase 3: motor ML, química y simulador Montecarlo listos en el puerto 8003"
   },
   "status": {
     "server_label": "API FastAPI",
@@ -27,7 +27,7 @@
   "teaser": {
     "edition": "EDICIÓN ESPECIAL · PREVIEW",
     "price": "PRECIO: $0.50",
-    "headline": "¿Puede un quinteto de leyenda tumbar al mejor 73-9 de la historia?",
+    "headline": "¿Puede un quinteto de leyenda tumbar al mítico 73-9 de los Golden State Warriors?",
     "deck": "Cinco titulares elegidos al azar entre franquicias y décadas desde 1980 pondrán a prueba la química de vestuario frente al small-ball de Oakland.",
     "box_title": "Motor Montecarlo",
     "box_detail": "82 partidos + Finales 2-2-1-1-1 con datos reales.",

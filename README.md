@@ -2,7 +2,7 @@
 
 Juego web de baloncesto NBA en el que drafteas un quinteto titular histórico por franquicia y década (desde 1980 hasta hoy) para superar el récord de **73-9** de los Golden State Warriors 2015-16 en temporada regular y derrotarlos después en unas Finales al mejor de 7 con crónicas en periódico retro (*The Courtside Chronicle*).
 
-> **Estado actual:** Fase 2 — Modelos ML de estilos de jugador (`GaussianMixture`) y encaje de equipo (`Ridge + Gradient Boosting`) entrenados e integrados en la API (puerto `8003`).
+> **Estado actual:** Fase 3 — Motor de draft, química explicable por ML, matchup contra jefes y simulación Montecarlo calibrada (puerto `8003`).
 
 ---
 
@@ -39,7 +39,7 @@ python -m backend.main
 uvicorn backend.main:app --host 0.0.0.0 --port 8003 --reload
 ```
 
-### Endpoints disponibles (Fases 1 y 2)
+### Endpoints disponibles (Fases 1–3)
 
 - `GET /api/health` y `GET /api/meta`
 - `GET /api/franchises` (30 franquicias con décadas disponibles)
@@ -49,6 +49,11 @@ uvicorn backend.main:app --host 0.0.0.0 --port 8003 --reload
 - `GET /api/dataset/summary`
 - `GET /api/ml/archetypes` (catálogo de 8 arquetipos y conteo por perfil)
 - `GET /api/ml/report` (métricas CV/temporal y diagnóstico de los modelos ML)
+- `POST /api/draft/spin` (ruleta franquicia + década sin comodines)
+- `POST /api/draft/autocomplete` (autocompletado aleatorio de prueba)
+- `POST /api/chemistry` (química explicable con 7 pilares ML y matchup opcional)
+- `POST /api/season/simulate` (temporada de 82 partidos + distribución Montecarlo)
+- `POST /api/finals/simulate` (Finales al mejor de 7 con formato `2-2-1-1-1` y MVP)
 
 ### Ejecutar tests
 
@@ -108,8 +113,8 @@ better-than-73-9/
 
 - **Fase 0:** Esqueleto FastAPI, Docker en puerto `8003`, landing i18n ES/EN y tests de salud.
 - **Fase 1:** Pipeline de limpieza y agregación `jugador × franquicia × década`, configuración de franquicias/jefes y API de catálogo.
-- **Fase 2:** Modelos ML de perfiles de estilo (`GaussianMixture`) y encaje de equipo (`Ridge + Gradient Boosting`) entrenados sobre las 1.314 rotaciones reales. *(Actual)*
-- **Fase 3:** Motor de química, Net Rating, matchup contra jefes y simulación Montecarlo calibrada.
+- **Fase 2:** Modelos ML de perfiles de estilo (`GaussianMixture`) y encaje de equipo (`Ridge + Gradient Boosting`) entrenados sobre las 1.314 rotaciones reales.
+- **Fase 3:** Motor de ruleta sin comodines, química explicable por ablación ML, matchup contra jefes y simulación Montecarlo calibrada. *(Actual)*
 - **Fase 4:** Acto 1 en frontend (ruleta animada, cartas de jugador, slots, medidor de química en vivo).
 - **Fase 5:** Actos 2 y 3 (temporada regular, histograma, Finales partido a partido).
 - **Fase 6:** *The Courtside Chronicle* (plantillas fallback, OpenRouter estricto, maquetación retro y descarga PNG).

@@ -12,7 +12,7 @@
     "subtitle": "Draft a historic starting five by franchise and decade from the 1980s to today, beat the 73-9 regular-season record, and dethrone the Golden State Warriors in a Best-of-7 Finals covered by a retro sports newspaper.",
     "cta": "Start draft",
     "coming_soon": "Coming soon",
-    "phase_note": "Phase 0: working skeleton on port 8003"
+    "phase_note": "Phase 3: ML fit engine, chemistry & Monte Carlo simulator ready on port 8003"
   },
   "status": {
     "server_label": "FastAPI API",
@@ -27,7 +27,7 @@
   "teaser": {
     "edition": "SPECIAL EDITION · PREVIEW",
     "price": "PRICE: $0.50",
-    "headline": "Can a hand-picked legends lineup dethrone the 73-9 juggernaut?",
+    "headline": "Can a legends lineup dethrone the iconic 73-9 Golden State Warriors?",
     "deck": "Five starters spun across franchises and decades since 1980 will test true lineup chemistry against Oakland's small-ball barrage.",
     "box_title": "Monte Carlo Engine",
     "box_detail": "82 games + 2-2-1-1-1 Finals from real team data.",

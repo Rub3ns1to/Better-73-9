@@ -13,20 +13,22 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/newspaper.css" />
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-amber-500/30">
-  <div class="arena-backdrop"></div>
+<body class="min-h-screen antialiased selection:bg-orange-500/25">
+  <div class="hardwood-court"></div>
+  <div class="court-markings"></div>
 
-  <!-- Header -->
-  <header class="relative z-10 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+  <!-- Header estilo marcador retro We Believe -->
+  <header class="scoreboard-header relative z-10 text-white">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
       <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 font-display text-lg font-bold tracking-wider text-slate-950 shadow-lg shadow-amber-500/20">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#f4b41a] bg-[#e85d22] font-display text-lg font-bold tracking-wider text-white shadow-md">
           73-9
         </div>
         <div>
           <span class="font-display text-lg font-bold tracking-wide text-white uppercase">Better than 73-9</span>
-          <p class="text-xs text-slate-400" data-i18n="header.tagline"></p>
+          <p class="text-xs text-amber-200/90" data-i18n="header.tagline"></p>
         </div>
       </div>
 
@@ -34,14 +36,14 @@
         <!-- Server Health Pill -->
         <div
           id="health-badge"
-          class="flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300"
+          class="flex items-center gap-2 rounded-full border border-white/20 bg-[#07172d]/85 px-3 py-1.5 text-xs text-slate-100"
         >
-          <span id="health-dot" class="h-2.5 w-2.5 rounded-full bg-slate-500"></span>
+          <span id="health-dot" class="h-2.5 w-2.5 rounded-full bg-slate-400"></span>
           <span id="health-text" data-i18n="health.checking"></span>
         </div>
 
         <!-- Language Switcher -->
-        <div class="inline-flex rounded-lg border border-slate-800 bg-slate-900 p-0.5" role="group" aria-label="Language">
+        <div class="inline-flex rounded-lg border border-white/20 bg-[#07172d] p-0.5" role="group" aria-label="Language">
           <button
             type="button"
             data-lang-btn="es"
@@ -66,122 +68,127 @@
     <!-- Hero + Newspaper Teaser -->
     <section class="grid items-center gap-10 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-          <span data-i18n="hero.badge"></span>
-        </div>
-
-        <h1 class="font-display text-4xl font-bold tracking-tight text-white uppercase sm:text-6xl">
-          Better than 73-9
-        </h1>
-
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n="hero.subtitle"></p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            disabled
-            class="inline-flex cursor-not-allowed items-center gap-2.5 rounded-xl bg-amber-500/20 px-6 py-3.5 text-sm font-semibold text-amber-200/70 ring-1 ring-amber-500/30"
-          >
-            <span data-i18n="hero.cta"></span>
-            <span class="rounded-md bg-slate-900/90 px-2 py-0.5 text-[11px] font-bold tracking-wide text-amber-400 uppercase" data-i18n="hero.coming_soon"></span>
-          </button>
-
-          <span class="text-xs text-slate-400" data-i18n="hero.phase_note"></span>
-        </div>
-
-        <!-- Live Server Details -->
-        <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div class="rounded-xl border border-slate-800/90 bg-slate-900/60 p-3.5">
-            <p class="text-[11px] font-medium tracking-wider text-slate-400 uppercase" data-i18n="status.server_label"></p>
-            <p id="status-server" class="mt-1 text-sm font-semibold text-slate-200">—</p>
+        <div class="court-card rounded-2xl p-6 sm:p-8">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-[#e85d22]/40 bg-[#e85d22]/10 px-3 py-1 text-xs font-semibold text-[#c94812]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#e85d22]"></span>
+            <span data-i18n="hero.badge"></span>
           </div>
-          <div class="rounded-xl border border-slate-800/90 bg-slate-900/60 p-3.5">
-            <p class="text-[11px] font-medium tracking-wider text-slate-400 uppercase" data-i18n="status.data_label"></p>
-            <p id="status-data" class="mt-1 text-sm font-semibold text-slate-200">—</p>
+
+          <h1 class="font-display text-4xl font-bold tracking-tight text-[#0b2240] uppercase sm:text-6xl">
+            Better than 73-9
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg" data-i18n="hero.subtitle"></p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              disabled
+              class="inline-flex cursor-not-allowed items-center gap-2.5 rounded-xl border-2 border-[#0b2240]/20 bg-[#0b2240]/10 px-6 py-3.5 text-sm font-semibold text-[#0b2240]/75"
+            >
+              <span data-i18n="hero.cta"></span>
+              <span class="rounded-md bg-[#e85d22] px-2 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase" data-i18n="hero.coming_soon"></span>
+            </button>
+
+            <span class="text-xs font-medium text-slate-600" data-i18n="hero.phase_note"></span>
           </div>
-          <div class="col-span-2 rounded-xl border border-slate-800/90 bg-slate-900/60 p-3.5 sm:col-span-1">
-            <p class="text-[11px] font-medium tracking-wider text-slate-400 uppercase" data-i18n="status.chronicler_label"></p>
-            <p id="status-chronicler" class="mt-1 text-sm font-semibold text-slate-200">—</p>
+
+          <!-- Live Server Details -->
+          <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-[#0b2240]/15 bg-white/80 p-3.5">
+              <p class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase" data-i18n="status.server_label"></p>
+              <p id="status-server" class="mt-1 text-sm font-bold text-[#0b2240]">—</p>
+            </div>
+            <div class="rounded-xl border border-[#0b2240]/15 bg-white/80 p-3.5">
+              <p class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase" data-i18n="status.data_label"></p>
+              <p id="status-data" class="mt-1 text-sm font-bold text-[#0b2240]">—</p>
+            </div>
+            <div class="col-span-2 rounded-xl border border-[#0b2240]/15 bg-white/80 p-3.5 sm:col-span-1">
+              <p class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase" data-i18n="status.chronicler_label"></p>
+              <p id="status-chronicler" class="mt-1 text-sm font-bold text-[#0b2240]">—</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Newspaper Teaser -->
+      <!-- Newspaper Teaser con textura de papel prensa real -->
       <div class="lg:col-span-5">
-        <aside class="chronicle-teaser rounded-sm border border-stone-400/70 p-5 text-stone-900 shadow-2xl">
-          <div class="border-b-2 border-stone-900 pb-2 text-center">
-            <p class="font-gothic text-3xl leading-none tracking-wide text-stone-950 sm:text-4xl">
-              The Courtside Chronicle
-            </p>
-            <p class="mt-1.5 font-serif-body text-[10px] tracking-[0.18em] text-stone-700 uppercase">
-              Est. 1946 · All the Hoops That's Fit to Print
-            </p>
-          </div>
-
-          <div class="mt-2 flex items-center justify-between border-b border-stone-700/60 pb-1.5 font-serif-body text-[10px] tracking-wider text-stone-700 uppercase">
-            <span data-i18n="teaser.edition"></span>
-            <span data-i18n="teaser.price"></span>
-          </div>
-
-          <h2 class="mt-3 font-headline text-xl leading-tight font-black text-stone-950" data-i18n="teaser.headline"></h2>
-          <p class="mt-2 font-serif-body text-xs leading-relaxed text-stone-800" data-i18n="teaser.deck"></p>
-
-          <div class="mt-4 grid grid-cols-2 gap-3 border-t border-stone-700/40 pt-3 font-serif-body text-[11px] text-stone-800">
-            <div class="border-r border-stone-700/30 pr-2">
-              <p class="font-bold text-stone-950" data-i18n="teaser.box_title"></p>
-              <p class="mt-0.5 text-stone-700" data-i18n="teaser.box_detail"></p>
+        <div class="chronicle-stack">
+          <aside class="chronicle-sheet p-5 pb-4">
+            <div class="chronicle-masthead text-center">
+              <p class="font-gothic text-3xl leading-none tracking-wide text-[#1a1510] sm:text-4xl">
+                The Courtside Chronicle
+              </p>
+              <p class="mt-1.5 font-serif-body text-[10px] tracking-[0.18em] text-[#463b2f] uppercase">
+                Est. 1946 · All the Hoops That's Fit to Print
+              </p>
             </div>
-            <div>
-              <p class="font-bold text-stone-950" data-i18n="teaser.ml_title"></p>
-              <p class="mt-0.5 text-stone-700" data-i18n="teaser.ml_detail"></p>
+
+            <div class="chronicle-meta-bar mt-2 flex items-center justify-between pb-1.5 font-serif-body text-[10px] tracking-wider uppercase">
+              <span data-i18n="teaser.edition"></span>
+              <span data-i18n="teaser.price"></span>
             </div>
-          </div>
-        </aside>
+
+            <h2 class="mt-3 font-headline text-xl leading-tight font-black text-[#17120e]" data-i18n="teaser.headline"></h2>
+            <p class="mt-2 font-serif-body text-xs leading-relaxed text-[#2c251d]" data-i18n="teaser.deck"></p>
+
+            <div class="chronicle-columns mt-4 grid grid-cols-2 gap-3 pt-3 font-serif-body text-[11px] text-[#2c251d]">
+              <div class="chronicle-col-divider pr-2">
+                <p class="font-bold text-[#17120e]" data-i18n="teaser.box_title"></p>
+                <p class="mt-0.5 text-[#463b2f]" data-i18n="teaser.box_detail"></p>
+              </div>
+              <div>
+                <p class="font-bold text-[#17120e]" data-i18n="teaser.ml_title"></p>
+                <p class="mt-0.5 text-[#463b2f]" data-i18n="teaser.ml_detail"></p>
+              </div>
+            </div>
+          </aside>
+          <div class="chronicle-torn-edge" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
     <!-- 3 Acts Section -->
-    <section class="mt-14">
-      <div class="mb-6 flex items-end justify-between border-b border-slate-800 pb-3">
+    <section class="mt-12">
+      <div class="court-card mb-6 flex items-end justify-between rounded-xl px-5 py-4">
         <div>
-          <h2 class="font-display text-2xl font-bold tracking-wide text-white uppercase" data-i18n="acts.title"></h2>
-          <p class="mt-1 text-sm text-slate-400" data-i18n="acts.subtitle"></p>
+          <h2 class="font-display text-2xl font-bold tracking-wide text-[#0b2240] uppercase" data-i18n="acts.title"></h2>
+          <p class="mt-1 text-sm text-slate-600" data-i18n="acts.subtitle"></p>
         </div>
       </div>
 
       <div class="grid gap-5 md:grid-cols-3">
-        <article class="act-card rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+        <article class="act-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-amber-400 uppercase" data-i18n="acts.act1.badge"></span>
-            <span class="text-xs text-slate-500">PG · SG · SF · PF · C</span>
+            <span class="rounded-md bg-[#e85d22]/15 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-[#c94812] uppercase" data-i18n="acts.act1.badge"></span>
+            <span class="text-xs font-semibold text-[#0b2240]/60">PG · SG · SF · PF · C</span>
           </div>
-          <h3 class="mt-4 font-display text-xl font-bold text-white uppercase" data-i18n="acts.act1.title"></h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="acts.act1.desc"></p>
+          <h3 class="mt-4 font-display text-xl font-bold text-[#0b2240] uppercase" data-i18n="acts.act1.title"></h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700" data-i18n="acts.act1.desc"></p>
         </article>
 
-        <article class="act-card rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+        <article class="act-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-sky-400 uppercase" data-i18n="acts.act2.badge"></span>
-            <span class="text-xs text-slate-500">82 G · &ge; 74-8</span>
+            <span class="rounded-md bg-[#0b2240]/12 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-[#0b2240] uppercase" data-i18n="acts.act2.badge"></span>
+            <span class="text-xs font-semibold text-[#0b2240]/60">82 G · &ge; 74-8</span>
           </div>
-          <h3 class="mt-4 font-display text-xl font-bold text-white uppercase" data-i18n="acts.act2.title"></h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="acts.act2.desc"></p>
+          <h3 class="mt-4 font-display text-xl font-bold text-[#0b2240] uppercase" data-i18n="acts.act2.title"></h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700" data-i18n="acts.act2.desc"></p>
         </article>
 
-        <article class="act-card rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+        <article class="act-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="rounded-md bg-rose-500/15 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-rose-400 uppercase" data-i18n="acts.act3.badge"></span>
-            <span class="text-xs text-slate-500">BO7 · 2-2-1-1-1</span>
+            <span class="rounded-md bg-[#f4b41a]/25 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-[#925d00] uppercase" data-i18n="acts.act3.badge"></span>
+            <span class="text-xs font-semibold text-[#0b2240]/60">BO7 · 2-2-1-1-1</span>
           </div>
-          <h3 class="mt-4 font-display text-xl font-bold text-white uppercase" data-i18n="acts.act3.title"></h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="acts.act3.desc"></p>
+          <h3 class="mt-4 font-display text-xl font-bold text-[#0b2240] uppercase" data-i18n="acts.act3.title"></h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700" data-i18n="acts.act3.desc"></p>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="relative z-10 mt-10 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+  <footer class="relative z-10 mt-10 border-t-2 border-[#0b2240]/15 bg-[#fffaf0]/80 py-5 text-center text-xs font-medium text-[#0b2240]/75 backdrop-blur-sm">
     <p data-i18n="footer.disclaimer"></p>
   </footer>
 
