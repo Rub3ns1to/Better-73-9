@@ -171,3 +171,342 @@ body {
   color: var(--wb-navy);
   font-weight: 700;
 }
+
+/* Botones principales estilo Oakland */
+.btn-oakland {
+  background: linear-gradient(180deg, #dc4134 0%, var(--wb-red) 100%);
+  color: #ffffff;
+  border: 2px solid var(--wb-gold);
+  box-shadow: 0 6px 0 var(--wb-navy);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-oakland:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 0 var(--wb-navy);
+  filter: brightness(1.05);
+}
+
+.btn-oakland:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--wb-navy);
+}
+
+.btn-oakland:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: 0 3px 0 rgba(9, 32, 63, 0.4);
+}
+
+.btn-navy-outline {
+  background: #ffffff;
+  color: var(--wb-navy);
+  border: 2px solid rgba(9, 32, 63, 0.25);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-navy-outline:hover:not(:disabled) {
+  border-color: var(--wb-navy);
+  background: #fff7e6;
+}
+
+.btn-navy-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Placas 3D de franquicia (paleta personalizada sin logos registrados) */
+.team-plate {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--plate-bg, #ffffff);
+  color: var(--plate-text, #09203f);
+  border: 3px solid var(--plate-border, #09203f);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--plate-shadow, #c9362b);
+  user-select: none;
+  line-height: 1;
+}
+
+.team-plate__label {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plate-label, #c9362b);
+}
+
+.team-plate__code {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.team-plate--lg {
+  min-width: 118px;
+  padding: 10px 18px;
+}
+
+.team-plate--lg .team-plate__label {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.team-plate--lg .team-plate__code {
+  font-size: 30px;
+}
+
+.team-plate--md {
+  min-width: 84px;
+  padding: 7px 12px;
+}
+
+.team-plate--md .team-plate__label {
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+
+.team-plate--md .team-plate__code {
+  font-size: 20px;
+}
+
+.team-plate--sm {
+  min-width: 58px;
+  padding: 4px 8px;
+  border-width: 2px;
+  border-radius: 9px;
+  box-shadow: 3px 3px 0 var(--plate-shadow, #c9362b);
+}
+
+.team-plate--sm .team-plate__label {
+  font-size: 8px;
+  margin-bottom: 1px;
+}
+
+.team-plate--sm .team-plate__code {
+  font-size: 14px;
+}
+
+/* Ruleta de franquicias y visor de década */
+.wheel-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  z-index: 5;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 20px solid var(--wb-red);
+  filter: drop-shadow(0 2px 2px rgba(9, 32, 63, 0.55));
+}
+
+.decade-reel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--wb-gold);
+  background: var(--wb-navy);
+  color: #ffffff;
+  font-family: "Oswald", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.decade-reel--rolling {
+  background: var(--wb-red);
+  transform: scale(1.04);
+}
+
+.decade-reel--locked {
+  background: var(--wb-navy);
+  color: var(--wb-gold);
+}
+
+/* Barra superior de actos */
+.act-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-family: "Oswald", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(6, 21, 43, 0.65);
+}
+
+.act-step--active {
+  background: var(--wb-gold);
+  color: var(--wb-navy);
+  border-color: var(--wb-gold);
+}
+
+/* Cartas de jugador y estadísticas */
+.player-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(9, 32, 63, 0.16);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.player-card:hover {
+  border-color: var(--wb-navy);
+  box-shadow: 0 8px 18px -10px rgba(9, 32, 63, 0.35);
+}
+
+.stat-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid rgba(9, 32, 63, 0.12);
+  background: #fffdf8;
+  padding: 4px 6px;
+}
+
+.stat-mini__lbl {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(9, 32, 63, 0.6);
+  text-transform: uppercase;
+}
+
+.stat-mini__val {
+  font-family: "Oswald", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wb-navy);
+}
+
+.btn-pick-pos {
+  border-radius: 8px;
+  background: var(--wb-navy);
+  color: #fde68a;
+  border: 1px solid var(--wb-gold);
+  padding: 5px 10px;
+  font-family: "Oswald", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-pick-pos:hover {
+  background: var(--wb-red);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pos-filter-btn {
+  border-radius: 8px;
+  border: 1px solid rgba(9, 32, 63, 0.22);
+  background: #ffffff;
+  color: var(--wb-navy);
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pos-filter-btn.active {
+  background: var(--wb-navy);
+  color: var(--wb-gold);
+  border-color: var(--wb-navy);
+}
+
+.archetype-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(9, 32, 63, 0.07);
+  color: var(--wb-navy);
+  border: 1px solid color-mix(in srgb, var(--arch-color, #09203f) 45%, transparent);
+}
+
+.archetype-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--arch-color, #09203f);
+}
+
+/* Slots del quinteto y medidor de química */
+.slot-card--empty {
+  border: 2px dashed rgba(9, 32, 63, 0.22);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.slot-card--filled {
+  border: 2px solid rgba(9, 32, 63, 0.22);
+  background: #ffffff;
+  box-shadow: 0 4px 12px -6px rgba(9, 32, 63, 0.25);
+}
+
+.slot-pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(9, 32, 63, 0.12);
+  color: var(--wb-navy);
+  font-family: "Oswald", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.slot-pos-badge--filled {
+  background: var(--wb-navy);
+  color: var(--wb-gold);
+}
+
+.chem-bar-fill {
+  background: linear-gradient(90deg, var(--wb-red) 0%, var(--wb-gold) 55%, #16a34a 100%);
+}
+
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  font-family: "Oswald", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  border: 2px solid var(--wb-navy);
+}
+
+.grade-badge--s { background: #f5a60b; color: #09203f; }
+.grade-badge--a { background: #16a34a; color: #ffffff; }
+.grade-badge--b { background: #0284c7; color: #ffffff; }
+.grade-badge--c { background: #d97706; color: #ffffff; }
+.grade-badge--d { background: #c9362b; color: #ffffff; }

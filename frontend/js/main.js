@@ -1,4 +1,12 @@
+import {
+  fetchArchetypes,
+  fetchBosses,
+  fetchFranchises,
+  fetchHealth,
+} from "/js/api.js";
+import { enterDraft, initDraftView, rerenderDraftForLang } from "/js/draft.js";
 import { getCurrentLang, initI18n, setLang, t } from "/js/i18n.js";
+import { setCatalogData, state } from "/js/state.js";
 
 let lastHealthPayload = null;
 let healthFailed = false;
@@ -40,17 +48,44 @@ function renderHealthState() {
       : t("status.chronicler_fallback");
 }
 
-async function fetchHealth() {
+function switchView(target) {
+  state.view = target;
+  const landing = document.getElementById("view-landing");
+  const draft = document.getElementById("view-draft");
+  if (!landing || !draft) return;
+
+  if (target === "draft") {
+    landing.classList.add("hidden");
+    draft.classList.remove("hidden");
+    enterDraft();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    draft.classList.add("hidden");
+    landing.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+async function loadInitialData() {
   try {
-    const res = await fetch("/api/health", { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    lastHealthPayload = await res.json();
+    lastHealthPayload = await fetchHealth();
     healthFailed = false;
   } catch {
     lastHealthPayload = null;
     healthFailed = true;
   }
   renderHealthState();
+
+  try {
+    const [franchises, bosses, archetypes] = await Promise.all([
+      fetchFranchises(),
+      fetchBosses(),
+      fetchArchetypes(),
+    ]);
+    setCatalogData({ franchises, bosses, archetypes });
+  } catch (err) {
+    console.error("Error cargando catálogo inicial:", err);
+  }
 }
 
 async function bootstrap() {
@@ -64,10 +99,19 @@ async function bootstrap() {
       await setLang(target);
       updateLangButtons();
       renderHealthState();
+      rerenderDraftForLang();
     });
   });
 
-  await fetchHealth();
+  await loadInitialData();
+  initDraftView();
+
+  document.getElementById("btn-start-draft")?.addEventListener("click", () => {
+    switchView("draft");
+  });
+  document.getElementById("btn-back-landing")?.addEventListener("click", () => {
+    switchView("landing");
+  });
 }
 
 bootstrap();
