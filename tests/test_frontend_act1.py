@@ -36,6 +36,8 @@ def test_act1_landing_and_js_modules_served() -> None:
         resp = client.get(path)
         assert resp.status_code == 200, f"Fallo al cargar {path}"
         assert resp.headers.get("cache-control") == "no-cache, must-revalidate"
+        if path == "/js/draft.js":
+            assert "archetype-pill" not in resp.text
 
 
 def test_act1_end_to_end_draft_flow() -> None:

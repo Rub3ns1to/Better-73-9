@@ -364,7 +364,13 @@ def _aggregate_stints(player_seasons: pd.DataFrame, min_games: int) -> list[dict
         efg_pct = round(max(0.0, min(1.0, (fg_tot + 0.5 * fg3_tot) / fga_tot)), 3) if fga_tot > 0 else 0.0
 
         bpm = _weighted_avg(grp["bpm"], mp_w, 2)
-        impact_score = round(bpm * min(mpg / 28.0, 1.0) + 0.15 * mpg, 2)
+        reliability = min(1.0, total_mp / 600.0)
+        clamped_bpm = max(-12.0, min(14.0, bpm))
+        shrunk_bpm = reliability * clamped_bpm + (1.0 - reliability) * (-2.0)
+        impact_score = round(
+            shrunk_bpm * min(mpg / 28.0, 1.0) + 0.15 * mpg * (0.35 + 0.65 * reliability),
+            2,
+        )
 
         stats = {
             "avg_age": _weighted_avg(grp["age"], mp_w, 1),
@@ -618,7 +624,7 @@ def _write_json(path: Path, payload: Any, compact: bool = False) -> None:
 def build_dataset(
     raw_dir: Path = DEFAULT_RAW_DIR,
     processed_dir: Path = DEFAULT_PROCESSED_DIR,
-    min_games: int = 40,
+    min_games: int = 1,
 ) -> dict[str, Any]:
     """Ejecuta el pipeline completo y escribe los artefactos en ``processed_dir``."""
     processed_dir.mkdir(parents=True, exist_ok=True)
@@ -665,7 +671,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Construye el dataset procesado de Better than 73-9.")
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     parser.add_argument("--processed-dir", type=Path, default=DEFAULT_PROCESSED_DIR)
-    parser.add_argument("--min-games", type=int, default=40)
+    parser.add_argument("--min-games", type=int, default=1)
     args = parser.parse_args()
 
     summary = build_dataset(

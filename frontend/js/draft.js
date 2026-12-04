@@ -40,29 +40,6 @@ function formatSigned(val, decimals = 1) {
   return `${sign}${num.toFixed(decimals)}`;
 }
 
-function renderArchetypePill(stint) {
-  const lang = getCurrentLang();
-  const meta = state.archetypesById[stint.archetype];
-  if (!meta) return "";
-  const label = lang === "en" ? meta.name_en : meta.name_es;
-  const desc = lang === "en" ? meta.desc_en : meta.desc_es;
-  const confPct = stint.archetype_confidence
-    ? ` (${Math.round(stint.archetype_confidence * 100)}%)`
-    : "";
-  const titleText = escapeHtml(`${desc}${confPct}`);
-  const safeColor = escapeHtml(meta.color || "#09203f");
-  return `
-    <span
-      class="archetype-pill"
-      style="--arch-color:${safeColor}"
-      title="${titleText}"
-    >
-      <span class="archetype-pill__dot"></span>
-      <span>${escapeHtml(label)}</span>
-    </span>
-  `;
-}
-
 function renderControls() {
   const complete = isLineupComplete();
   const hasPendingPick = state.currentSpin !== null;
@@ -244,10 +221,7 @@ function renderCandidatesPanel() {
               <article class="player-card rounded-xl p-4">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                   <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h4 class="font-display text-lg font-bold text-[#09203f] uppercase">${escapeHtml(s.name)}</h4>
-                      ${renderArchetypePill(s)}
-                    </div>
+                    <h4 class="font-display text-lg font-bold text-[#09203f] uppercase">${escapeHtml(s.name)}</h4>
                     <p class="mt-0.5 text-xs font-semibold text-[#09203f]/70">
                       ${escapeHtml(s.season_span)} · ${s.games} ${escapeHtml(gamesAbbr)} · ${escapeHtml(s.positions.join("/"))} ${histBadge}
                     </p>
@@ -384,10 +358,7 @@ function renderLineupSlots() {
           ${renderTeamPlate(s.franchise, `${s.decade}s`, "sm")}
           <div class="min-w-0">
             <p class="truncate font-display text-sm font-bold text-[#09203f] uppercase">${escapeHtml(s.name)}</p>
-            <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
-              ${renderArchetypePill(s)}
-              <span class="text-[11px] font-semibold text-[#09203f]/70">${st.pts.toFixed(1)} PTS · ${st.reb.toFixed(1)} REB · ${st.ast.toFixed(1)} AST</span>
-            </div>
+            <p class="mt-0.5 text-[11px] font-semibold text-[#09203f]/70">${st.pts.toFixed(1)} PTS · ${st.reb.toFixed(1)} REB · ${st.ast.toFixed(1)} AST</p>
           </div>
         </div>
       </div>

@@ -147,3 +147,17 @@ def test_catalog_api_endpoints() -> None:
     summary = client.get("/api/dataset/summary")
     assert summary.status_code == 200
     assert summary.json()["all_combos_cover_all_positions"] is True
+    assert summary.json()["min_games"] == 1
+    assert summary.json()["total_stints"] > 12000
+
+    mia90 = client.get("/api/players", params={"franchise": "MIA", "decade": 1990, "limit": 100})
+    assert mia90.status_code == 200
+    mia_data = mia90.json()
+    assert mia_data["total"] >= 80
+    top3_mia = [item["id"] for item in mia_data["items"][:3]]
+    assert "hardati01_MIA_1990s" in top3_mia
+    assert "mournal01_MIA_1990s" in top3_mia
+
+    uta10 = client.get("/api/players", params={"franchise": "UTA", "decade": 2010, "limit": 5})
+    assert uta10.status_code == 200
+    assert "mitrona01_UTA_2010s" not in [item["id"] for item in uta10.json()["items"]]

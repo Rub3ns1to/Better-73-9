@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:35:49.873780+00:00",
+  "generated_at": "2026-12-04T20:46:52.181422+00:00",
   "style_gmm": {
     "rotation_rows_used": 17222,
     "total_player_season_rows": 23513,
@@ -117,14 +117,14 @@
       }
     },
     "stint_counts": {
-      "floor_general": 849,
-      "shooting_creator": 573,
-      "volume_scorer": 735,
-      "three_and_d": 1204,
-      "two_way_wing": 1318,
-      "versatile_hub": 204,
-      "interior_big": 1753,
-      "rim_protector": 340
+      "floor_general": 1576,
+      "shooting_creator": 958,
+      "volume_scorer": 1005,
+      "three_and_d": 1976,
+      "two_way_wing": 2275,
+      "versatile_hub": 811,
+      "interior_big": 2750,
+      "rim_protector": 1095
     },
     "spot_checks": [
       {

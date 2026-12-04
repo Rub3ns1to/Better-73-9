@@ -104,42 +104,48 @@ def stint_to_feature_row(
     ref = by_decade.get(dec_key) or next(iter(by_decade.values()))
 
     x3pm_100 = st.fg3a_100 * st.fg3_pct
-    ast_to_usg = st.ast_pct / max(st.usg_pct, 5.0)
+    usg_c = float(np.clip(st.usg_pct, 5.0, 45.0))
+    ast_pct_c = float(np.clip(st.ast_pct, 0.0, 65.0))
+    stl_pct_c = float(np.clip(st.stl_pct, 0.0, 8.0))
+    blk_pct_c = float(np.clip(st.blk_pct, 0.0, 15.0))
+    r_ts_c = float(np.clip(st.r_ts_pct, -0.25, 0.25))
+    per_c = float(np.clip(st.per, 0.0, 36.0))
+    ast_to_usg = ast_pct_c / max(usg_c, 5.0)
     raw_map = {
-        "usg_percent": st.usg_pct,
-        "ast_percent": st.ast_pct,
+        "usg_percent": usg_c,
+        "ast_percent": ast_pct_c,
         "ast_to_usg": ast_to_usg,
         "r_3par": st.r_3par,
         "x3p_per_100_poss": x3pm_100,
         "f_tr": st.f_tr,
         "orb_percent": st.orb_pct,
         "drb_percent": st.drb_pct,
-        "stl_percent": st.stl_pct,
-        "blk_percent": st.blk_pct,
+        "stl_percent": stl_pct_c,
+        "blk_percent": blk_pct_c,
         "tov_percent": st.tov_pct,
-        "r_ts_pct": st.r_ts_pct,
+        "r_ts_pct": r_ts_c,
         "pts_per_100_poss": st.pts_100,
         "ast_per_100_poss": st.ast_100,
         "trb_per_100_poss": st.trb_100,
         "stl_per_100_poss": st.stl_100,
         "blk_per_100_poss": st.blk_100,
-        "per": st.per,
+        "per": per_c,
     }
 
     row: dict[str, Any] = {
         "pos": slot_position,
         "mp": 1.0,
-        "r_ts_pct": st.r_ts_pct,
+        "r_ts_pct": r_ts_c,
         "r_3par": st.r_3par,
         "x3p_percent": st.fg3_pct,
-        "usg_percent": st.usg_pct,
+        "usg_percent": usg_c,
         "tov_percent": st.tov_pct,
         "f_tr": st.f_tr,
         "pf_per_100_poss": float(neutral["pf_per_100_poss"]),
         "ast_per_100_poss": st.ast_100,
         "tov_per_100_poss": st.tov_100,
-        "stl_percent": st.stl_pct,
-        "blk_percent": st.blk_pct,
+        "stl_percent": stl_pct_c,
+        "blk_percent": blk_pct_c,
         "orb_percent": st.orb_pct,
         "drb_percent": st.drb_pct,
     }
@@ -153,6 +159,16 @@ def stint_to_feature_row(
     uniform = 1.0 / len(ARCHETYPE_ORDER)
     for name in ARCHETYPE_ORDER:
         row[f"arch_{name}"] = float(probs.get(name, uniform))
+
+    # Suavizado bayesiano para muestras muy pequeñas (< 600 min totales)
+    if stint.total_mp < 600:
+        rel = min(1.0, max(0.0, float(stint.total_mp) / 600.0))
+        for key, val in list(row.items()):
+            if isinstance(val, (int, float)) and key != "mp" and key in neutral:
+                target_neutral = float(neutral[key])
+                if key in ("z_per", "z_pts_per_100_poss"):
+                    target_neutral -= 0.5
+                row[key] = rel * float(val) + (1.0 - rel) * target_neutral
 
     return row
 
