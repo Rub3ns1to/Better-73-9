@@ -1,0 +1,879 @@
+[
+  {
+    "id": "ATL",
+    "name": "Atlanta Hawks",
+    "conference": "East",
+    "colors": {
+      "primary": "#E03A3E",
+      "secondary": "#C1D32F"
+    },
+    "lineage": [
+      "Atlanta Hawks"
+    ],
+    "abbrevs": [
+      "ATL"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 36,
+      "1990": 46,
+      "2000": 57,
+      "2010": 57,
+      "2020": 39
+    }
+  },
+  {
+    "id": "BOS",
+    "name": "Boston Celtics",
+    "conference": "East",
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#BA9653"
+    },
+    "lineage": [
+      "Boston Celtics"
+    ],
+    "abbrevs": [
+      "BOS"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 38,
+      "1990": 47,
+      "2000": 53,
+      "2010": 57,
+      "2020": 38
+    }
+  },
+  {
+    "id": "BKN",
+    "name": "Brooklyn Nets",
+    "conference": "East",
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "lineage": [
+      "New Jersey Nets",
+      "Brooklyn Nets"
+    ],
+    "abbrevs": [
+      "BRK",
+      "NJN"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 53,
+      "1990": 53,
+      "2000": 53,
+      "2010": 70,
+      "2020": 53
+    }
+  },
+  {
+    "id": "CHA",
+    "name": "Charlotte Hornets",
+    "conference": "East",
+    "colors": {
+      "primary": "#1D1160",
+      "secondary": "#00788C"
+    },
+    "lineage": [
+      "Charlotte Hornets",
+      "Charlotte Bobcats"
+    ],
+    "abbrevs": [
+      "CHO",
+      "CHA",
+      "CHH"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 11,
+      "1990": 51,
+      "2000": 50,
+      "2010": 61,
+      "2020": 41
+    }
+  },
+  {
+    "id": "CHI",
+    "name": "Chicago Bulls",
+    "conference": "East",
+    "colors": {
+      "primary": "#CE1141",
+      "secondary": "#000000"
+    },
+    "lineage": [
+      "Chicago Bulls"
+    ],
+    "abbrevs": [
+      "CHI"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 50,
+      "1990": 38,
+      "2000": 61,
+      "2010": 53,
+      "2020": 39
+    }
+  },
+  {
+    "id": "CLE",
+    "name": "Cleveland Cavaliers",
+    "conference": "East",
+    "colors": {
+      "primary": "#860038",
+      "secondary": "#FDBB30"
+    },
+    "lineage": [
+      "Cleveland Cavaliers"
+    ],
+    "abbrevs": [
+      "CLE"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 59,
+      "1990": 45,
+      "2000": 59,
+      "2010": 59,
+      "2020": 32
+    }
+  },
+  {
+    "id": "DAL",
+    "name": "Dallas Mavericks",
+    "conference": "West",
+    "colors": {
+      "primary": "#00538C",
+      "secondary": "#B8C4CA"
+    },
+    "lineage": [
+      "Dallas Mavericks"
+    ],
+    "abbrevs": [
+      "DAL"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 35,
+      "1990": 58,
+      "2000": 52,
+      "2010": 59,
+      "2020": 44
+    }
+  },
+  {
+    "id": "DEN",
+    "name": "Denver Nuggets",
+    "conference": "West",
+    "colors": {
+      "primary": "#0E2240",
+      "secondary": "#FEC524"
+    },
+    "lineage": [
+      "Denver Nuggets"
+    ],
+    "abbrevs": [
+      "DEN"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 43,
+      "1990": 53,
+      "2000": 53,
+      "2010": 49,
+      "2020": 39
+    }
+  },
+  {
+    "id": "DET",
+    "name": "Detroit Pistons",
+    "conference": "East",
+    "colors": {
+      "primary": "#C8102E",
+      "secondary": "#1D42BA"
+    },
+    "lineage": [
+      "Detroit Pistons"
+    ],
+    "abbrevs": [
+      "DET"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 41,
+      "1990": 50,
+      "2000": 52,
+      "2010": 52,
+      "2020": 47
+    }
+  },
+  {
+    "id": "GSW",
+    "name": "Golden State Warriors",
+    "conference": "West",
+    "colors": {
+      "primary": "#1D428A",
+      "secondary": "#FFC72C"
+    },
+    "lineage": [
+      "Golden State Warriors"
+    ],
+    "abbrevs": [
+      "GSW"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 58,
+      "1990": 54,
+      "2000": 49,
+      "2010": 53,
+      "2020": 41
+    }
+  },
+  {
+    "id": "HOU",
+    "name": "Houston Rockets",
+    "conference": "West",
+    "colors": {
+      "primary": "#CE1141",
+      "secondary": "#C4CED4"
+    },
+    "lineage": [
+      "Houston Rockets"
+    ],
+    "abbrevs": [
+      "HOU"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 49,
+      "1990": 48,
+      "2000": 52,
+      "2010": 54,
+      "2020": 41
+    }
+  },
+  {
+    "id": "IND",
+    "name": "Indiana Pacers",
+    "conference": "East",
+    "colors": {
+      "primary": "#002D62",
+      "secondary": "#FDBB30"
+    },
+    "lineage": [
+      "Indiana Pacers"
+    ],
+    "abbrevs": [
+      "IND"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 50,
+      "1990": 36,
+      "2000": 49,
+      "2010": 57,
+      "2020": 38
+    }
+  },
+  {
+    "id": "LAC",
+    "name": "LA Clippers",
+    "conference": "West",
+    "colors": {
+      "primary": "#C8102E",
+      "secondary": "#1D428A"
+    },
+    "lineage": [
+      "San Diego Clippers",
+      "Los Angeles Clippers"
+    ],
+    "abbrevs": [
+      "LAC",
+      "SDC"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 60,
+      "1990": 48,
+      "2000": 56,
+      "2010": 61,
+      "2020": 40
+    }
+  },
+  {
+    "id": "LAL",
+    "name": "Los Angeles Lakers",
+    "conference": "West",
+    "colors": {
+      "primary": "#552583",
+      "secondary": "#FDB927"
+    },
+    "lineage": [
+      "Los Angeles Lakers"
+    ],
+    "abbrevs": [
+      "LAL"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 35,
+      "1990": 41,
+      "2000": 48,
+      "2010": 66,
+      "2020": 48
+    }
+  },
+  {
+    "id": "MEM",
+    "name": "Memphis Grizzlies",
+    "conference": "West",
+    "colors": {
+      "primary": "#5D76A9",
+      "secondary": "#12173F"
+    },
+    "lineage": [
+      "Vancouver Grizzlies",
+      "Memphis Grizzlies"
+    ],
+    "abbrevs": [
+      "MEM",
+      "VAN"
+    ],
+    "decades": [
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1990": 27,
+      "2000": 59,
+      "2010": 51,
+      "2020": 36
+    }
+  },
+  {
+    "id": "MIA",
+    "name": "Miami Heat",
+    "conference": "East",
+    "colors": {
+      "primary": "#98002E",
+      "secondary": "#F9A01B"
+    },
+    "lineage": [
+      "Miami Heat"
+    ],
+    "abbrevs": [
+      "MIA"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 11,
+      "1990": 45,
+      "2000": 59,
+      "2010": 47,
+      "2020": 41
+    }
+  },
+  {
+    "id": "MIL",
+    "name": "Milwaukee Bucks",
+    "conference": "East",
+    "colors": {
+      "primary": "#00471B",
+      "secondary": "#EEE1C6"
+    },
+    "lineage": [
+      "Milwaukee Bucks"
+    ],
+    "abbrevs": [
+      "MIL"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 43,
+      "1990": 54,
+      "2000": 54,
+      "2010": 58,
+      "2020": 40
+    }
+  },
+  {
+    "id": "MIN",
+    "name": "Minnesota Timberwolves",
+    "conference": "West",
+    "colors": {
+      "primary": "#0C2340",
+      "secondary": "#78BE20"
+    },
+    "lineage": [
+      "Minnesota Timberwolves"
+    ],
+    "abbrevs": [
+      "MIN"
+    ],
+    "decades": [
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1990": 56,
+      "2000": 54,
+      "2010": 55,
+      "2020": 38
+    }
+  },
+  {
+    "id": "NOP",
+    "name": "New Orleans Pelicans",
+    "conference": "West",
+    "colors": {
+      "primary": "#0C2340",
+      "secondary": "#C8102E"
+    },
+    "lineage": [
+      "New Orleans Hornets",
+      "New Orleans/Oklahoma City Hornets",
+      "New Orleans Pelicans"
+    ],
+    "abbrevs": [
+      "NOP",
+      "NOH",
+      "NOK"
+    ],
+    "decades": [
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "2000": 43,
+      "2010": 63,
+      "2020": 41
+    }
+  },
+  {
+    "id": "NYK",
+    "name": "New York Knicks",
+    "conference": "East",
+    "colors": {
+      "primary": "#006BB6",
+      "secondary": "#F58426"
+    },
+    "lineage": [
+      "New York Knicks"
+    ],
+    "abbrevs": [
+      "NYK"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 49,
+      "1990": 37,
+      "2000": 53,
+      "2010": 68,
+      "2020": 38
+    }
+  },
+  {
+    "id": "OKC",
+    "name": "Oklahoma City Thunder",
+    "conference": "West",
+    "colors": {
+      "primary": "#007AC1",
+      "secondary": "#EF3B24"
+    },
+    "lineage": [
+      "Seattle SuperSonics",
+      "Oklahoma City Thunder"
+    ],
+    "abbrevs": [
+      "OKC",
+      "SEA"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 53,
+      "1990": 38,
+      "2000": 46,
+      "2010": 45,
+      "2020": 37
+    }
+  },
+  {
+    "id": "ORL",
+    "name": "Orlando Magic",
+    "conference": "East",
+    "colors": {
+      "primary": "#0077C0",
+      "secondary": "#C4CED4"
+    },
+    "lineage": [
+      "Orlando Magic"
+    ],
+    "abbrevs": [
+      "ORL"
+    ],
+    "decades": [
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1990": 44,
+      "2000": 55,
+      "2010": 59,
+      "2020": 42
+    }
+  },
+  {
+    "id": "PHI",
+    "name": "Philadelphia 76ers",
+    "conference": "East",
+    "colors": {
+      "primary": "#006BB6",
+      "secondary": "#ED174C"
+    },
+    "lineage": [
+      "Philadelphia 76ers"
+    ],
+    "abbrevs": [
+      "PHI"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 45,
+      "1990": 59,
+      "2000": 54,
+      "2010": 60,
+      "2020": 45
+    }
+  },
+  {
+    "id": "PHX",
+    "name": "Phoenix Suns",
+    "conference": "West",
+    "colors": {
+      "primary": "#1D1160",
+      "secondary": "#E56020"
+    },
+    "lineage": [
+      "Phoenix Suns"
+    ],
+    "abbrevs": [
+      "PHO"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 47,
+      "1990": 42,
+      "2000": 53,
+      "2010": 54,
+      "2020": 50
+    }
+  },
+  {
+    "id": "POR",
+    "name": "Portland Trail Blazers",
+    "conference": "West",
+    "colors": {
+      "primary": "#E03A3E",
+      "secondary": "#000000"
+    },
+    "lineage": [
+      "Portland Trail Blazers"
+    ],
+    "abbrevs": [
+      "POR"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 45,
+      "1990": 41,
+      "2000": 51,
+      "2010": 50,
+      "2020": 43
+    }
+  },
+  {
+    "id": "SAC",
+    "name": "Sacramento Kings",
+    "conference": "West",
+    "colors": {
+      "primary": "#5A2D81",
+      "secondary": "#63727A"
+    },
+    "lineage": [
+      "Kansas City Kings",
+      "Sacramento Kings"
+    ],
+    "abbrevs": [
+      "SAC",
+      "KCK"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 47,
+      "1990": 55,
+      "2000": 50,
+      "2010": 60,
+      "2020": 42
+    }
+  },
+  {
+    "id": "SAS",
+    "name": "San Antonio Spurs",
+    "conference": "West",
+    "colors": {
+      "primary": "#C4CED4",
+      "secondary": "#000000"
+    },
+    "lineage": [
+      "San Antonio Spurs"
+    ],
+    "abbrevs": [
+      "SAS"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 58,
+      "1990": 51,
+      "2000": 44,
+      "2010": 46,
+      "2020": 45
+    }
+  },
+  {
+    "id": "TOR",
+    "name": "Toronto Raptors",
+    "conference": "East",
+    "colors": {
+      "primary": "#CE1141",
+      "secondary": "#000000"
+    },
+    "lineage": [
+      "Toronto Raptors"
+    ],
+    "abbrevs": [
+      "TOR"
+    ],
+    "decades": [
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1990": 27,
+      "2000": 55,
+      "2010": 51,
+      "2020": 46
+    }
+  },
+  {
+    "id": "UTA",
+    "name": "Utah Jazz",
+    "conference": "West",
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#F9A01B"
+    },
+    "lineage": [
+      "Utah Jazz"
+    ],
+    "abbrevs": [
+      "UTA"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 47,
+      "1990": 38,
+      "2000": 51,
+      "2010": 54,
+      "2020": 47
+    }
+  },
+  {
+    "id": "WAS",
+    "name": "Washington Wizards",
+    "conference": "East",
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#E31837"
+    },
+    "lineage": [
+      "Washington Bullets",
+      "Washington Wizards"
+    ],
+    "abbrevs": [
+      "WAS",
+      "WSB"
+    ],
+    "decades": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "pool_counts": {
+      "1980": 52,
+      "1990": 50,
+      "2000": 51,
+      "2010": 62,
+      "2020": 51
+    }
+  }
+]

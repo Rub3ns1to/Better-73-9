@@ -1,23 +1,39 @@
-"""Rutas REST base (Fase 0: salud y metadatos)."""
+"""Rutas REST de sistema y catálogo histórico NBA."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Query
 
 from backend.config import get_settings
+from backend.schemas import (
+    BossInfo,
+    DatasetSummary,
+    FranchiseInfo,
+    PlayerListResponse,
+    PlayerStint,
+    Position,
+)
+from backend.services.data_repository import REQUIRED_DATA_FILES, get_repository
 
 router = APIRouter(prefix="/api", tags=["system"])
 
 
 def _is_data_ready() -> bool:
-    """Comprueba si existe algún archivo procesado distinto de .gitkeep."""
+    """Comprueba que existan los archivos procesados principales."""
     processed_dir = get_settings().resolved_processed_data_dir
     if not processed_dir.exists():
         return False
-    return any(
-        item.is_file() and item.name != ".gitkeep"
-        for item in processed_dir.iterdir()
-    )
+    return all((processed_dir / name).is_file() for name in REQUIRED_DATA_FILES)
+
+
+def _require_repo():
+    repo = get_repository()
+    if not repo.is_ready:
+        raise HTTPException(
+            status_code=503,
+            detail="Dataset procesado no disponible. Ejecuta: python -m ml.build_dataset",
+        )
+    return repo
 
 
 @router.get("/health")
@@ -44,3 +60,57 @@ async def get_meta() -> dict[str, object]:
         "decades": [1980, 1990, 2000, 2010, 2020],
         "positions": ["PG", "SG", "SF", "PF", "C"],
     }
+
+
+@router.get("/franchises", response_model=list[FranchiseInfo], tags=["catalog"])
+async def list_franchises() -> list[FranchiseInfo]:
+    """Devuelve las 30 franquicias NBA con sus décadas disponibles."""
+    repo = _require_repo()
+    return repo.list_franchises()
+
+
+@router.get("/bosses", response_model=list[BossInfo], tags=["catalog"])
+async def list_bosses() -> list[BossInfo]:
+    """Devuelve los equipos jefe configurados (GSW 2015-16 y GSW 2016-17)."""
+    repo = _require_repo()
+    return repo.list_bosses()
+
+
+@router.get("/players", response_model=PlayerListResponse, tags=["catalog"])
+async def search_players(
+    franchise: str | None = None,
+    decade: int | None = None,
+    position: Position | None = None,
+    q: str | None = None,
+    limit: int = Query(50, ge=1, le=200),
+) -> PlayerListResponse:
+    """Consulta stints jugador × franquicia × década filtrables y ordenados por impacto."""
+    repo = _require_repo()
+    total, items = repo.query_stints(
+        franchise=franchise,
+        decade=decade,
+        position=position,
+        q=q,
+        limit=limit,
+    )
+    return PlayerListResponse(total=total, items=items)
+
+
+@router.get("/players/{stint_id}", response_model=PlayerStint, tags=["catalog"])
+async def get_player_stint(stint_id: str) -> PlayerStint:
+    """Devuelve el detalle estadístico de un stint concreto."""
+    repo = _require_repo()
+    stint = repo.get_stint(stint_id)
+    if stint is None:
+        raise HTTPException(status_code=404, detail=f"Jugador no encontrado: {stint_id}")
+    return stint
+
+
+@router.get("/dataset/summary", response_model=DatasetSummary, tags=["catalog"])
+async def get_dataset_summary() -> DatasetSummary:
+    """Devuelve el resumen de auditoría del dataset procesado."""
+    repo = _require_repo()
+    summary = repo.get_summary()
+    if summary is None:
+        raise HTTPException(status_code=404, detail="Resumen del dataset no disponible.")
+    return summary

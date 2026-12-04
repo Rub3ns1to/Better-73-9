@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-04T19:22:37.476008+00:00",
+  "min_games": 40,
+  "season_min": 1980,
+  "season_max": 2027,
+  "total_stints": 6976,
+  "unique_players": 2643,
+  "franchises_count": 30,
+  "valid_franchise_decade_combos": 144,
+  "player_seasons_rows": 23513,
+  "team_seasons_rows": 1314,
+  "bosses_count": 2,
+  "all_combos_cover_all_positions": true
+}

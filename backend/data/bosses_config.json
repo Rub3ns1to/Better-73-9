@@ -1,0 +1,80 @@
+[
+  {
+    "id": "gsw-2016",
+    "name": "Golden State Warriors",
+    "season": 2016,
+    "season_label": "2015-16",
+    "team_abbrev": "GSW",
+    "franchise": "GSW",
+    "tier": "final_boss",
+    "unlock": null,
+    "home_court_rule": "user_wins_gt_boss_wins",
+    "starter_slots": {
+      "PG": "curryst01",
+      "SG": "thompkl01",
+      "SF": "barneha02",
+      "PF": "greendr01",
+      "C": "bogutan01"
+    },
+    "sixth_man_id": "iguodan01",
+    "threats": {
+      "perimeter_shooting": 0.45,
+      "switching_defense": 0.25,
+      "transition": 0.20,
+      "small_ball_size": -0.10
+    },
+    "narrative": {
+      "es": {
+        "nickname": "Los Warriors del 73-9",
+        "playoff_note": "Récord histórico de temporada regular (73-9)",
+        "style": "Small-ball, Death Lineup y volumen histórico de triples",
+        "weakness_hint": "Sufren ante pívots dominantes y rebote ofensivo"
+      },
+      "en": {
+        "nickname": "The 73-9 Warriors",
+        "playoff_note": "All-time regular-season record (73-9)",
+        "style": "Small-ball, Death Lineup, and historic three-point volume",
+        "weakness_hint": "Vulnerable to dominant size and offensive rebounding"
+      }
+    }
+  },
+  {
+    "id": "gsw-2017",
+    "name": "Golden State Warriors",
+    "season": 2017,
+    "season_label": "2016-17",
+    "team_abbrev": "GSW",
+    "franchise": "GSW",
+    "tier": "nightmare",
+    "unlock": "defeat:gsw-2016",
+    "home_court_rule": "user_wins_gt_boss_wins",
+    "starter_slots": {
+      "PG": "curryst01",
+      "SG": "thompkl01",
+      "SF": "duranke01",
+      "PF": "greendr01",
+      "C": "pachuza01"
+    },
+    "sixth_man_id": "iguodan01",
+    "threats": {
+      "perimeter_shooting": 0.40,
+      "switching_defense": 0.30,
+      "iso_gravity": 0.25,
+      "small_ball_size": -0.05
+    },
+    "narrative": {
+      "es": {
+        "nickname": "Los Hamptons Five",
+        "playoff_note": "16-1 en Playoffs con Kevin Durant",
+        "style": "Cuatro All-Stars, tiro imparable y defensa de cambios",
+        "weakness_hint": "Requiere élite defensiva exterior y protección de aro simultánea"
+      },
+      "en": {
+        "nickname": "The Hamptons Five",
+        "playoff_note": "16-1 Playoffs run with Kevin Durant",
+        "style": "Four All-Stars, unstoppable shooting, and switch-everything defense",
+        "weakness_hint": "Demands elite perimeter defense and rim protection at once"
+      }
+    }
+  }
+]

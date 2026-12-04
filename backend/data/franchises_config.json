@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ATL",
+    "name": "Atlanta Hawks",
+    "conference": "East",
+    "colors": { "primary": "#E03A3E", "secondary": "#C1D32F" },
+    "lineage": ["Atlanta Hawks"],
+    "abbrevs": ["ATL"]
+  },
+  {
+    "id": "BOS",
+    "name": "Boston Celtics",
+    "conference": "East",
+    "colors": { "primary": "#007A33", "secondary": "#BA9653" },
+    "lineage": ["Boston Celtics"],
+    "abbrevs": ["BOS"]
+  },
+  {
+    "id": "BKN",
+    "name": "Brooklyn Nets",
+    "conference": "East",
+    "colors": { "primary": "#000000", "secondary": "#FFFFFF" },
+    "lineage": ["New Jersey Nets", "Brooklyn Nets"],
+    "abbrevs": ["BRK", "NJN"]
+  },
+  {
+    "id": "CHA",
+    "name": "Charlotte Hornets",
+    "conference": "East",
+    "colors": { "primary": "#1D1160", "secondary": "#00788C" },
+    "lineage": ["Charlotte Hornets", "Charlotte Bobcats"],
+    "abbrevs": ["CHO", "CHA", "CHH"]
+  },
+  {
+    "id": "CHI",
+    "name": "Chicago Bulls",
+    "conference": "East",
+    "colors": { "primary": "#CE1141", "secondary": "#000000" },
+    "lineage": ["Chicago Bulls"],
+    "abbrevs": ["CHI"]
+  },
+  {
+    "id": "CLE",
+    "name": "Cleveland Cavaliers",
+    "conference": "East",
+    "colors": { "primary": "#860038", "secondary": "#FDBB30" },
+    "lineage": ["Cleveland Cavaliers"],
+    "abbrevs": ["CLE"]
+  },
+  {
+    "id": "DAL",
+    "name": "Dallas Mavericks",
+    "conference": "West",
+    "colors": { "primary": "#00538C", "secondary": "#B8C4CA" },
+    "lineage": ["Dallas Mavericks"],
+    "abbrevs": ["DAL"]
+  },
+  {
+    "id": "DEN",
+    "name": "Denver Nuggets",
+    "conference": "West",
+    "colors": { "primary": "#0E2240", "secondary": "#FEC524" },
+    "lineage": ["Denver Nuggets"],
+    "abbrevs": ["DEN"]
+  },
+  {
+    "id": "DET",
+    "name": "Detroit Pistons",
+    "conference": "East",
+    "colors": { "primary": "#C8102E", "secondary": "#1D42BA" },
+    "lineage": ["Detroit Pistons"],
+    "abbrevs": ["DET"]
+  },
+  {
+    "id": "GSW",
+    "name": "Golden State Warriors",
+    "conference": "West",
+    "colors": { "primary": "#1D428A", "secondary": "#FFC72C" },
+    "lineage": ["Golden State Warriors"],
+    "abbrevs": ["GSW"]
+  },
+  {
+    "id": "HOU",
+    "name": "Houston Rockets",
+    "conference": "West",
+    "colors": { "primary": "#CE1141", "secondary": "#C4CED4" },
+    "lineage": ["Houston Rockets"],
+    "abbrevs": ["HOU"]
+  },
+  {
+    "id": "IND",
+    "name": "Indiana Pacers",
+    "conference": "East",
+    "colors": { "primary": "#002D62", "secondary": "#FDBB30" },
+    "lineage": ["Indiana Pacers"],
+    "abbrevs": ["IND"]
+  },
+  {
+    "id": "LAC",
+    "name": "LA Clippers",
+    "conference": "West",
+    "colors": { "primary": "#C8102E", "secondary": "#1D428A" },
+    "lineage": ["San Diego Clippers", "Los Angeles Clippers"],
+    "abbrevs": ["LAC", "SDC"]
+  },
+  {
+    "id": "LAL",
+    "name": "Los Angeles Lakers",
+    "conference": "West",
+    "colors": { "primary": "#552583", "secondary": "#FDB927" },
+    "lineage": ["Los Angeles Lakers"],
+    "abbrevs": ["LAL"]
+  },
+  {
+    "id": "MEM",
+    "name": "Memphis Grizzlies",
+    "conference": "West",
+    "colors": { "primary": "#5D76A9", "secondary": "#12173F" },
+    "lineage": ["Vancouver Grizzlies", "Memphis Grizzlies"],
+    "abbrevs": ["MEM", "VAN"]
+  },
+  {
+    "id": "MIA",
+    "name": "Miami Heat",
+    "conference": "East",
+    "colors": { "primary": "#98002E", "secondary": "#F9A01B" },
+    "lineage": ["Miami Heat"],
+    "abbrevs": ["MIA"]
+  },
+  {
+    "id": "MIL",
+    "name": "Milwaukee Bucks",
+    "conference": "East",
+    "colors": { "primary": "#00471B", "secondary": "#EEE1C6" },
+    "lineage": ["Milwaukee Bucks"],
+    "abbrevs": ["MIL"]
+  },
+  {
+    "id": "MIN",
+    "name": "Minnesota Timberwolves",
+    "conference": "West",
+    "colors": { "primary": "#0C2340", "secondary": "#78BE20" },
+    "lineage": ["Minnesota Timberwolves"],
+    "abbrevs": ["MIN"]
+  },
+  {
+    "id": "NOP",
+    "name": "New Orleans Pelicans",
+    "conference": "West",
+    "colors": { "primary": "#0C2340", "secondary": "#C8102E" },
+    "lineage": ["New Orleans Hornets", "New Orleans/Oklahoma City Hornets", "New Orleans Pelicans"],
+    "abbrevs": ["NOP", "NOH", "NOK"]
+  },
+  {
+    "id": "NYK",
+    "name": "New York Knicks",
+    "conference": "East",
+    "colors": { "primary": "#006BB6", "secondary": "#F58426" },
+    "lineage": ["New York Knicks"],
+    "abbrevs": ["NYK"]
+  },
+  {
+    "id": "OKC",
+    "name": "Oklahoma City Thunder",
+    "conference": "West",
+    "colors": { "primary": "#007AC1", "secondary": "#EF3B24" },
+    "lineage": ["Seattle SuperSonics", "Oklahoma City Thunder"],
+    "abbrevs": ["OKC", "SEA"]
+  },
+  {
+    "id": "ORL",
+    "name": "Orlando Magic",
+    "conference": "East",
+    "colors": { "primary": "#0077C0", "secondary": "#C4CED4" },
+    "lineage": ["Orlando Magic"],
+    "abbrevs": ["ORL"]
+  },
+  {
+    "id": "PHI",
+    "name": "Philadelphia 76ers",
+    "conference": "East",
+    "colors": { "primary": "#006BB6", "secondary": "#ED174C" },
+    "lineage": ["Philadelphia 76ers"],
+    "abbrevs": ["PHI"]
+  },
+  {
+    "id": "PHX",
+    "name": "Phoenix Suns",
+    "conference": "West",
+    "colors": { "primary": "#1D1160", "secondary": "#E56020" },
+    "lineage": ["Phoenix Suns"],
+    "abbrevs": ["PHO"]
+  },
+  {
+    "id": "POR",
+    "name": "Portland Trail Blazers",
+    "conference": "West",
+    "colors": { "primary": "#E03A3E", "secondary": "#000000" },
+    "lineage": ["Portland Trail Blazers"],
+    "abbrevs": ["POR"]
+  },
+  {
+    "id": "SAC",
+    "name": "Sacramento Kings",
+    "conference": "West",
+    "colors": { "primary": "#5A2D81", "secondary": "#63727A" },
+    "lineage": ["Kansas City Kings", "Sacramento Kings"],
+    "abbrevs": ["SAC", "KCK"]
+  },
+  {
+    "id": "SAS",
+    "name": "San Antonio Spurs",
+    "conference": "West",
+    "colors": { "primary": "#C4CED4", "secondary": "#000000" },
+    "lineage": ["San Antonio Spurs"],
+    "abbrevs": ["SAS"]
+  },
+  {
+    "id": "TOR",
+    "name": "Toronto Raptors",
+    "conference": "East",
+    "colors": { "primary": "#CE1141", "secondary": "#000000" },
+    "lineage": ["Toronto Raptors"],
+    "abbrevs": ["TOR"]
+  },
+  {
+    "id": "UTA",
+    "name": "Utah Jazz",
+    "conference": "West",
+    "colors": { "primary": "#002B5C", "secondary": "#F9A01B" },
+    "lineage": ["Utah Jazz"],
+    "abbrevs": ["UTA"]
+  },
+  {
+    "id": "WAS",
+    "name": "Washington Wizards",
+    "conference": "East",
+    "colors": { "primary": "#002B5C", "secondary": "#E31837" },
+    "lineage": ["Washington Bullets", "Washington Wizards"],
+    "abbrevs": ["WAS", "WSB"]
+  }
+]

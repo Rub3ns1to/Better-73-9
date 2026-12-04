@@ -2,7 +2,7 @@
 
 Juego web de baloncesto NBA en el que drafteas un quinteto titular histórico por franquicia y década (desde 1980 hasta hoy) para superar el récord de **73-9** de los Golden State Warriors 2015-16 en temporada regular y derrotarlos después en unas Finales al mejor de 7 con crónicas en periódico retro (*The Courtside Chronicle*).
 
-> **Estado actual:** Fase 0 — Esqueleto funcional (API base, landing bilingüe ES/EN, tests y contenedor Docker en el puerto `8003`).
+> **Estado actual:** Fase 1 — Pipeline de datos NBA (1980–hoy) y API de catálogo completados (puerto `8003`).
 
 ---
 
@@ -29,10 +29,22 @@ python -m venv .venv
 # source .venv/bin/activate
 
 pip install -r requirements.txt
+# Regenerar el dataset procesado (requiere los CSV en data/raw/):
+python -m ml.build_dataset
+
 python -m backend.main
 # o bien con recarga automática:
 uvicorn backend.main:app --host 0.0.0.0 --port 8003 --reload
 ```
+
+### Endpoints disponibles (Fase 1)
+
+- `GET /api/health` y `GET /api/meta`
+- `GET /api/franchises` (30 franquicias con décadas disponibles)
+- `GET /api/bosses` (equipos jefe modulares con sus estadísticas reales)
+- `GET /api/players` (filtros `franchise`, `decade`, `position`, `q`, `limit`)
+- `GET /api/players/{stint_id}`
+- `GET /api/dataset/summary`
 
 ### Ejecutar tests
 
@@ -90,8 +102,8 @@ better-than-73-9/
 
 ## Roadmap por fases
 
-- **Fase 0:** Esqueleto FastAPI, Docker en puerto `8003`, landing i18n ES/EN y tests de salud. *(Actual)*
-- **Fase 1:** Pipeline de limpieza y agregación `jugador × franquicia × década`, `franchises.json` y `bosses.json`.
+- **Fase 0:** Esqueleto FastAPI, Docker en puerto `8003`, landing i18n ES/EN y tests de salud.
+- **Fase 1:** Pipeline de limpieza y agregación `jugador × franquicia × década`, configuración de franquicias/jefes y API de catálogo. *(Actual)*
 - **Fase 2:** Pipeline ML de perfiles (`GaussianMixture`) y modelo experto de encaje (`Gradient Boosting`).
 - **Fase 3:** Motor de química, Net Rating, matchup contra jefes y simulación Montecarlo calibrada.
 - **Fase 4:** Acto 1 en frontend (ruleta animada, cartas de jugador, slots, medidor de química en vivo).
