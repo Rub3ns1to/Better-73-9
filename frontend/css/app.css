@@ -456,9 +456,13 @@ body {
 }
 
 /* Slots del quinteto y medidor de química */
+.slot-card {
+  min-height: 106px;
+}
+
 .slot-card--empty {
   border: 2px dashed rgba(9, 32, 63, 0.22);
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.68);
 }
 
 .slot-card--filled {

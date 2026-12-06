@@ -18,6 +18,8 @@ def test_act1_landing_and_js_modules_served() -> None:
     assert "hardwood-court" in root.text
     assert "/css/newspaper.css" in root.text
     assert 'id="view-draft"' in root.text
+    assert 'id="draft-active-stage"' in root.text
+    assert "lg:grid-cols-5" in root.text
     assert 'id="draft-wheel"' in root.text
 
     btn_match = re.search(r'<button[^>]*id="btn-start-draft"[^>]*>', root.text)
@@ -38,6 +40,7 @@ def test_act1_landing_and_js_modules_served() -> None:
         assert resp.headers.get("cache-control") == "no-cache, must-revalidate"
         if path == "/js/draft.js":
             assert "archetype-pill" not in resp.text
+            assert "handleSpinClick()" in resp.text
 
 
 def test_act1_end_to_end_draft_flow() -> None:

@@ -55,6 +55,10 @@ function renderControls() {
     dom.btnReset.disabled = busy;
   }
 
+  if (dom.activeStage) {
+    dom.activeStage.classList.toggle("hidden", complete);
+  }
+
   if (dom.spinStatusHint) {
     if (busy) {
       dom.spinStatusHint.textContent = t("draft.wheel_spinning");
@@ -157,13 +161,29 @@ function renderCandidatesPanel() {
     return;
   }
 
+  if (state.isSpinning) {
+    dom.candidatesContainer.innerHTML = `
+      <div class="court-card flex h-full min-h-[340px] flex-col items-center justify-center rounded-2xl p-6 text-center sm:p-8">
+        <div class="mb-3 inline-flex h-12 w-12 animate-spin items-center justify-center rounded-full border-4 border-[#09203f]/15 border-t-[#c9362b]"></div>
+        <p class="font-display text-2xl font-bold text-[#09203f] uppercase">${escapeHtml(t("draft.spinning_candidates_title"))}</p>
+        <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#1e334f]">${escapeHtml(t("draft.spinning_candidates_desc"))}</p>
+      </div>
+    `;
+    return;
+  }
+
   if (!state.currentSpin) {
     dom.candidatesContainer.innerHTML = `
-      <div class="court-card rounded-2xl p-6 sm:p-8 text-center">
-        <p class="font-display text-xl font-bold text-[#09203f] uppercase">${escapeHtml(t("draft.idle_title"))}</p>
+      <div class="court-card flex h-full min-h-[340px] flex-col items-center justify-center rounded-2xl p-6 text-center sm:p-8">
+        <p class="font-display text-2xl font-bold text-[#09203f] uppercase">${escapeHtml(t("draft.idle_title"))}</p>
         <p class="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#1e334f]">${escapeHtml(t("draft.idle_desc"))}</p>
-        <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-[#c9362b]/30 bg-[#c9362b]/10 px-3 py-1 text-xs font-bold text-[#a6281f]">
-          ${escapeHtml(t("draft.no_wildcard_rule"))}
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#c9362b]/30 bg-[#c9362b]/10 px-3 py-1 text-xs font-bold text-[#a6281f]">
+            ${escapeHtml(t("draft.no_wildcard_rule"))}
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#09203f]/20 bg-[#09203f]/5 px-3 py-1 text-xs font-bold text-[#09203f]">
+            ${escapeHtml(t("draft.auto_spin_note"))}
+          </span>
         </div>
       </div>
     `;
@@ -231,7 +251,7 @@ function renderCandidatesPanel() {
                   </div>
                 </div>
 
-                <div class="mt-3 grid grid-cols-4 gap-1.5">
+                <div class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
                   <div class="stat-mini"><span class="stat-mini__lbl">PTS</span><span class="stat-mini__val">${st.pts.toFixed(1)}</span></div>
                   <div class="stat-mini"><span class="stat-mini__lbl">REB</span><span class="stat-mini__val">${st.reb.toFixed(1)}</span></div>
                   <div class="stat-mini"><span class="stat-mini__lbl">AST</span><span class="stat-mini__val">${st.ast.toFixed(1)}</span></div>
@@ -280,7 +300,7 @@ function renderCandidatesPanel() {
         <div class="flex flex-wrap gap-1.5">${posButtonsHtml}</div>
       </div>
 
-      <div class="mt-4 max-h-[540px] space-y-3 overflow-y-auto pr-1">
+      <div class="mt-4 max-h-[430px] space-y-2.5 overflow-y-auto pr-1">
         ${cardsHtml}
       </div>
     </div>
@@ -339,12 +359,12 @@ function renderLineupSlots() {
     const entry = state.lineup[pos];
     if (!entry) {
       return `
-        <div class="slot-card slot-card--empty flex items-center justify-between rounded-xl px-3.5 py-2.5">
-          <div class="flex items-center gap-3">
+        <div class="slot-card slot-card--empty flex flex-col justify-between gap-2 rounded-xl px-3 py-2.5">
+          <div class="flex items-center justify-between gap-2">
             <span class="slot-pos-badge">${pos}</span>
-            <span class="text-xs font-semibold text-[#09203f]/55 uppercase">${escapeHtml(t("draft.slot_open"))}</span>
+            <span class="text-[11px] font-semibold text-[#09203f]/55 uppercase">${escapeHtml(t("draft.slot_open"))}</span>
           </div>
-          <span class="text-[11px] font-medium text-[#09203f]/40">—</span>
+          <p class="text-[11px] font-medium text-[#09203f]/40">—</p>
         </div>
       `;
     }
@@ -352,14 +372,14 @@ function renderLineupSlots() {
     const s = entry.stint;
     const st = s.stats;
     return `
-      <div class="slot-card slot-card--filled flex items-center justify-between gap-3 rounded-xl px-3 py-2.5">
-        <div class="flex min-w-0 items-center gap-2.5">
+      <div class="slot-card slot-card--filled flex flex-col justify-between gap-2 rounded-xl px-3 py-2.5">
+        <div class="flex items-center justify-between gap-2">
           <span class="slot-pos-badge slot-pos-badge--filled">${pos}</span>
           ${renderTeamPlate(s.franchise, `${s.decade}s`, "sm")}
-          <div class="min-w-0">
-            <p class="truncate font-display text-sm font-bold text-[#09203f] uppercase">${escapeHtml(s.name)}</p>
-            <p class="mt-0.5 text-[11px] font-semibold text-[#09203f]/70">${st.pts.toFixed(1)} PTS · ${st.reb.toFixed(1)} REB · ${st.ast.toFixed(1)} AST</p>
-          </div>
+        </div>
+        <div class="min-w-0">
+          <p class="truncate font-display text-sm font-bold text-[#09203f] uppercase">${escapeHtml(s.name)}</p>
+          <p class="mt-0.5 text-[11px] font-semibold text-[#09203f]/70">${st.pts.toFixed(1)} PTS · ${st.reb.toFixed(1)} REB · ${st.ast.toFixed(1)} AST</p>
         </div>
       </div>
     `;
@@ -370,6 +390,18 @@ function renderChemistryPanel() {
   if (!dom.chemistryPanel) return;
   const lang = getCurrentLang();
   const ev = state.evaluation;
+
+  if (dom.chemMiniPill) {
+    if (ev) {
+      dom.chemMiniPill.classList.remove("hidden");
+      dom.chemMiniPill.classList.add("inline-flex");
+      dom.chemMiniPill.textContent = `${t("draft.chemistry_score_label")}: ${ev.chemistry_score.toFixed(1)} (${ev.chemistry_grade})`;
+    } else {
+      dom.chemMiniPill.classList.add("hidden");
+      dom.chemMiniPill.classList.remove("inline-flex");
+      dom.chemMiniPill.textContent = "";
+    }
+  }
 
   if (!ev) {
     dom.chemistryPanel.innerHTML = `
@@ -382,6 +414,7 @@ function renderChemistryPanel() {
 
   const gradeClass = `grade-badge--${String(ev.chemistry_grade || "B").toLowerCase()}`;
   const fitTotal = ev.ml_fit_delta + ev.structural_adjustment;
+  const complete = Boolean(ev.matchup && isLineupComplete());
 
   const pillarsHtml = (ev.pillars || [])
     .map((p) => {
@@ -391,9 +424,9 @@ function renderChemistryPanel() {
       const barColor = p.score >= 65 ? "#15803d" : p.score >= 45 ? "#d97706" : "#c9362b";
       return `
         <div class="space-y-1">
-          <div class="flex items-center justify-between text-[11px]">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="font-semibold text-[#09203f]">${escapeHtml(label)}</span>
-            <span class="font-bold ${deltaClass}">${formatSigned(p.delta_nr, 2)} NR</span>
+            <span class="shrink-0 font-bold ${deltaClass}">${formatSigned(p.delta_nr, 2)} NR</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-[#09203f]/10">
             <div class="h-full rounded-full transition-all duration-300" style="width:${Math.round(p.score)}%;background-color:${barColor}"></div>
@@ -429,61 +462,82 @@ function renderChemistryPanel() {
     })
     .join("");
 
-  const matchupHtml =
-    ev.matchup && isLineupComplete()
-      ? renderMatchupBlock(ev.matchup, lang)
-      : "";
-
-  dom.chemistryPanel.innerHTML = `
-    <div class="space-y-4">
-      <div class="flex items-center justify-between gap-3 rounded-xl border border-[#09203f]/15 bg-white/90 p-3.5">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold tracking-wider text-[#09203f]/70 uppercase">${escapeHtml(t("draft.chemistry_score_label"))}</span>
-            <span class="font-display text-2xl font-bold text-[#09203f]">${ev.chemistry_score.toFixed(1)}<span class="text-xs text-[#09203f]/60">/100</span></span>
-          </div>
-          <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-[#09203f]/12">
-            <div class="chem-bar-fill h-full rounded-full transition-all duration-300" style="width:${Math.round(ev.chemistry_score)}%"></div>
-          </div>
+  const scoreHeaderHtml = `
+    <div class="flex items-center justify-between gap-3 rounded-xl border border-[#09203f]/15 bg-white/90 p-3.5">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold tracking-wider text-[#09203f]/70 uppercase">${escapeHtml(t("draft.chemistry_score_label"))}</span>
+          <span class="font-display text-2xl font-bold text-[#09203f]">${ev.chemistry_score.toFixed(1)}<span class="text-xs text-[#09203f]/60">/100</span></span>
         </div>
-        <div class="grade-badge ${gradeClass}" title="${escapeHtml(t("draft.grade_label"))}">
-          ${escapeHtml(ev.chemistry_grade)}
+        <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-[#09203f]/12">
+          <div class="chem-bar-fill h-full rounded-full transition-all duration-300" style="width:${Math.round(ev.chemistry_score)}%"></div>
         </div>
       </div>
-
-      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div class="stat-mini">
-          <span class="stat-mini__lbl">${escapeHtml(t("draft.net_rating"))}</span>
-          <span class="stat-mini__val text-[#09203f]">${formatSigned(ev.projected_nr, 1)}</span>
-        </div>
-        <div class="stat-mini">
-          <span class="stat-mini__lbl">${escapeHtml(t("draft.fit_delta"))}</span>
-          <span class="stat-mini__val ${fitTotal >= 0 ? "text-emerald-700" : "text-[#c9362b]"}">${formatSigned(fitTotal, 1)}</span>
-        </div>
-        <div class="stat-mini">
-          <span class="stat-mini__lbl">${escapeHtml(t("draft.total_usage"))}</span>
-          <span class="stat-mini__val">${ev.total_usage.toFixed(0)}%</span>
-        </div>
-        <div class="stat-mini">
-          <span class="stat-mini__lbl">${escapeHtml(t("draft.shooters"))}</span>
-          <span class="stat-mini__val">${ev.effective_shooters.toFixed(1)}</span>
-        </div>
+      <div class="grade-badge ${gradeClass}" title="${escapeHtml(t("draft.grade_label"))}">
+        ${escapeHtml(ev.chemistry_grade)}
       </div>
+    </div>
 
-      <div class="space-y-2 rounded-xl border border-[#09203f]/15 bg-white/85 p-3.5">
-        <p class="text-[11px] font-bold tracking-wider text-[#09203f]/70 uppercase">${escapeHtml(t("draft.pillars_title"))}</p>
-        ${pillarsHtml}
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div class="stat-mini">
+        <span class="stat-mini__lbl">${escapeHtml(t("draft.net_rating"))}</span>
+        <span class="stat-mini__val text-[#09203f]">${formatSigned(ev.projected_nr, 1)}</span>
       </div>
-
-      ${
-        virtuesHtml || weaknessesHtml
-          ? `<div class="space-y-2">${virtuesHtml}${weaknessesHtml}</div>`
-          : ""
-      }
-
-      ${matchupHtml}
+      <div class="stat-mini">
+        <span class="stat-mini__lbl">${escapeHtml(t("draft.fit_delta"))}</span>
+        <span class="stat-mini__val ${fitTotal >= 0 ? "text-emerald-700" : "text-[#c9362b]"}">${formatSigned(fitTotal, 1)}</span>
+      </div>
+      <div class="stat-mini">
+        <span class="stat-mini__lbl">${escapeHtml(t("draft.total_usage"))}</span>
+        <span class="stat-mini__val">${ev.total_usage.toFixed(0)}%</span>
+      </div>
+      <div class="stat-mini">
+        <span class="stat-mini__lbl">${escapeHtml(t("draft.shooters"))}</span>
+        <span class="stat-mini__val">${ev.effective_shooters.toFixed(1)}</span>
+      </div>
     </div>
   `;
+
+  const pillarsBlockHtml = `
+    <div class="rounded-xl border border-[#09203f]/15 bg-white/85 p-3.5">
+      <p class="mb-2.5 text-[11px] font-bold tracking-wider text-[#09203f]/70 uppercase">${escapeHtml(t("draft.pillars_title"))}</p>
+      <div class="grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
+        ${pillarsHtml}
+      </div>
+    </div>
+  `;
+
+  const traitsBlockHtml =
+    virtuesHtml || weaknessesHtml
+      ? `<div class="grid gap-2 ${complete ? "sm:grid-cols-2" : ""}">${virtuesHtml}${weaknessesHtml}</div>`
+      : "";
+
+  if (complete) {
+    dom.chemistryPanel.innerHTML = `
+      <div class="grid items-start gap-5 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-7">
+          ${scoreHeaderHtml}
+          ${pillarsBlockHtml}
+          ${traitsBlockHtml}
+        </div>
+        <div class="lg:col-span-5">
+          ${renderMatchupBlock(ev.matchup, lang)}
+        </div>
+      </div>
+    `;
+  } else {
+    dom.chemistryPanel.innerHTML = `
+      <div class="grid items-start gap-5 lg:grid-cols-12">
+        <div class="space-y-3 lg:col-span-5">
+          ${scoreHeaderHtml}
+          ${traitsBlockHtml}
+        </div>
+        <div class="lg:col-span-7">
+          ${pillarsBlockHtml}
+        </div>
+      </div>
+    `;
+  }
 
   const goSeasonBtn = document.getElementById("btn-go-season");
   if (goSeasonBtn) {
@@ -494,6 +548,11 @@ function renderChemistryPanel() {
         noticeEl.classList.remove("hidden");
       }
     });
+  }
+
+  const resetCompleteBtn = dom.chemistryPanel.querySelector("[data-reset-complete]");
+  if (resetCompleteBtn) {
+    resetCompleteBtn.addEventListener("click", handleResetClick);
   }
 }
 
@@ -533,10 +592,18 @@ function renderMatchupBlock(matchup, lang) {
       <button
         id="btn-go-season"
         type="button"
-        class="btn-oakland mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold uppercase tracking-wide"
+        class="btn-oakland mt-4 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-3 text-sm font-bold tracking-wide uppercase"
       >
         <span>${escapeHtml(t("draft.simulate_season_cta"))}</span>
-        <span class="rounded bg-[#09203f] px-2 py-0.5 text-[10px] font-bold text-[#fde68a]">${escapeHtml(t("draft.phase5_tag"))}</span>
+        <span class="shrink-0 whitespace-nowrap rounded bg-[#09203f] px-2 py-0.5 text-[10px] font-bold text-[#fde68a]">${escapeHtml(t("draft.phase5_tag"))}</span>
+      </button>
+
+      <button
+        type="button"
+        data-reset-complete
+        class="mt-2 w-full rounded-xl border border-white/25 bg-[#06152b] px-4 py-2 text-xs font-bold tracking-wider text-[#fde68a] uppercase transition hover:border-[#f5a60b] hover:text-white"
+      >
+        ${escapeHtml(t("draft.new_draft"))}
       </button>
 
       <p id="phase5-notice" class="${phase5NoticeVisible ? "" : "hidden "}mt-2.5 rounded-lg border border-[#f5a60b]/50 bg-[#06152b] px-3 py-2 text-xs text-[#fde68a]">
@@ -569,6 +636,7 @@ async function handleSpinClick() {
   phase5NoticeVisible = false;
   state.isSpinning = true;
   renderControls();
+  renderCandidatesPanel();
 
   try {
     const outcome = await spinDraft({
@@ -664,6 +732,12 @@ async function selectCandidate(stintId, pos) {
 
   renderAll();
   await refreshChemistry();
+
+  if (!isLineupComplete()) {
+    setTimeout(() => {
+      handleSpinClick();
+    }, 260);
+  }
 }
 
 function renderAll() {
@@ -676,6 +750,7 @@ function renderAll() {
 
 export function initDraftView() {
   dom = {
+    activeStage: document.getElementById("draft-active-stage"),
     wheelCanvas: document.getElementById("draft-wheel"),
     decadeReel: document.getElementById("decade-reel"),
     btnSpin: document.getElementById("btn-spin-wheel"),
@@ -686,6 +761,7 @@ export function initDraftView() {
     candidatesContainer: document.getElementById("draft-candidates"),
     lineupSlots: document.getElementById("lineup-slots"),
     lineupProgress: document.getElementById("lineup-progress"),
+    chemMiniPill: document.getElementById("chemistry-mini-pill"),
     chemistryPanel: document.getElementById("chemistry-panel"),
     errorBanner: document.getElementById("draft-error"),
   };
