@@ -90,3 +90,10 @@ export function simulateFinals(
     }),
   });
 }
+
+export function generateChronicle(payload) {
+  return requestJson("/api/chronicle/generate", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}

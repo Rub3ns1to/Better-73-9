@@ -5,6 +5,11 @@ import {
   fetchHealth,
 } from "/js/api.js";
 import {
+  enterChronicle,
+  initChronicleView,
+  rerenderChronicleForLang,
+} from "/js/chronicle.js";
+import {
   enterDraft,
   initDraftView,
   rerenderDraftForLang,
@@ -74,15 +79,20 @@ function updateGameNavBar() {
 
   const lineupReady = isLineupComplete();
   const seasonReady = Boolean(state.seasonResult);
+  const finalsDone =
+    Boolean(state.finalsResult) &&
+    state.finalsRevealedGames >= (state.finalsResult?.games?.length || 99);
   const unlocked = {
     draft: true,
     season: lineupReady,
     finals: lineupReady && seasonReady,
+    chronicle: lineupReady && seasonReady && finalsDone,
   };
   const done = {
     draft: lineupReady && state.view !== "draft",
-    season: seasonReady && state.view === "finals",
-    finals: false,
+    season: seasonReady && (state.view === "finals" || state.view === "chronicle"),
+    finals: finalsDone && state.view === "chronicle",
+    chronicle: false,
   };
 
   navBar.querySelectorAll("[data-nav-act]").forEach((btn) => {
@@ -107,12 +117,14 @@ function switchView(target, options = {}) {
   const draft = document.getElementById("view-draft");
   const season = document.getElementById("view-season");
   const finals = document.getElementById("view-finals");
-  if (!landing || !draft || !season || !finals) return;
+  const chronicle = document.getElementById("view-chronicle");
+  if (!landing || !draft || !season || !finals || !chronicle) return;
 
   landing.classList.toggle("hidden", target !== "landing");
   draft.classList.toggle("hidden", target !== "draft");
   season.classList.toggle("hidden", target !== "season");
   finals.classList.toggle("hidden", target !== "finals");
+  chronicle.classList.toggle("hidden", target !== "chronicle");
 
   updateGameNavBar();
 
@@ -122,6 +134,8 @@ function switchView(target, options = {}) {
     enterSeason(Boolean(options.autoRun));
   } else if (target === "finals") {
     enterFinals(Boolean(options.autoRun));
+  } else if (target === "chronicle") {
+    enterChronicle(Boolean(options.forceRegenerate));
   }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -163,6 +177,7 @@ async function bootstrap() {
       rerenderDraftForLang();
       rerenderSeasonForLang();
       rerenderFinalsForLang();
+      rerenderChronicleForLang();
     });
   });
 
@@ -185,7 +200,19 @@ async function bootstrap() {
 
   initFinalsView({
     onFinalsReady: () => updateGameNavBar(),
+    onFinalsProgress: () => updateGameNavBar(),
     onBackToSeason: () => switchView("season", { autoRun: false }),
+    onOpenChronicle: () =>
+      switchView("chronicle", { forceRegenerate: !state.chronicleResult }),
+    onNewDraft: () => {
+      resetDraftAndUi();
+      switchView("draft");
+    },
+  });
+
+  initChronicleView({
+    onChronicleReady: () => updateGameNavBar(),
+    onBackToFinals: () => switchView("finals", { autoRun: false }),
     onNewDraft: () => {
       resetDraftAndUi();
       switchView("draft");

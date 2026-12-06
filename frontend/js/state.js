@@ -41,6 +41,9 @@ export const state = {
   finalsRevealedGames: 0,
   finalsActiveGameIndex: -1,
   finalsAutoPlaying: false,
+  chronicleResult: null,
+  chronicleLang: null,
+  isGeneratingChronicle: false,
   filters: {
     q: "",
     pos: "ALL",
@@ -71,6 +74,9 @@ export function resetDraft() {
   state.finalsRevealedGames = 0;
   state.finalsActiveGameIndex = -1;
   state.finalsAutoPlaying = false;
+  state.chronicleResult = null;
+  state.chronicleLang = null;
+  state.isGeneratingChronicle = false;
   state.filters = { q: "", pos: "ALL", sort: "impact" };
 }
 

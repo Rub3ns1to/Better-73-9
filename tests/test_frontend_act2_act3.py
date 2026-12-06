@@ -16,7 +16,7 @@ def test_act2_and_act3_frontend_assets_served() -> None:
     assert 'id="game-nav-bar"' in root.text
     assert 'id="view-season"' in root.text
     assert 'id="view-finals"' in root.text
-    assert "?v=9" in root.text
+    assert "?v=10" in root.text
 
     for path in (
         "/js/season.js",

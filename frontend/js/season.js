@@ -368,6 +368,8 @@ export async function runSeasonSimulation() {
   state.finalsResult = null;
   state.finalsRevealedGames = 0;
   state.finalsActiveGameIndex = -1;
+  state.chronicleResult = null;
+  state.chronicleLang = null;
   renderSeasonView(false);
 
   try {

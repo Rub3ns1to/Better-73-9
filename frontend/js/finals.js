@@ -20,7 +20,6 @@ let errorMessage = "";
 let callbacks = {};
 let autoplayTimer = null;
 let boxscoreMode = "game"; // "game" | "series"
-let phase6NoticeVisible = false;
 
 function formatSigned(val, decimals = 1) {
   const num = Number(val || 0);
@@ -148,7 +147,7 @@ function renderScoreboardAndActions(f) {
               class="btn-oakland inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider uppercase"
             >
               <span>${escapeHtml(t("finals.btn_chronicle"))}</span>
-              <span class="rounded bg-[#09203f] px-1.5 py-0.5 text-[10px] text-[#fde68a]">${escapeHtml(t("finals.phase6_tag"))}</span>
+              <span aria-hidden="true">&rarr;</span>
             </button>
             <button
               id="btn-finals-rematch"
@@ -166,10 +165,6 @@ function renderScoreboardAndActions(f) {
             </button>
           </div>
         </div>
-
-        <p id="phase6-notice" class="${phase6NoticeVisible ? "" : "hidden "}mt-3 rounded-lg border border-[#f5a60b]/45 bg-[#09203f] px-3 py-2 text-xs text-[#fde68a]">
-          ${escapeHtml(t("finals.phase6_notice"))}
-        </p>
       </div>
     `;
   }
@@ -506,6 +501,7 @@ function renderFinalsView() {
       state.finalsActiveGameIndex = state.finalsRevealedGames - 1;
       checkUnlockAfterReveal();
       renderFinalsView();
+      callbacks.onFinalsProgress?.();
     }
   });
 
@@ -523,6 +519,7 @@ function renderFinalsView() {
         stopFinalsAutoplay();
         checkUnlockAfterReveal();
         renderFinalsView();
+        callbacks.onFinalsProgress?.();
         return;
       }
       state.finalsRevealedGames += 1;
@@ -532,6 +529,7 @@ function renderFinalsView() {
         checkUnlockAfterReveal();
       }
       renderFinalsView();
+      callbacks.onFinalsProgress?.();
     }, 900);
   });
 
@@ -541,11 +539,11 @@ function renderFinalsView() {
     state.finalsActiveGameIndex = f.games.length - 1;
     checkUnlockAfterReveal();
     renderFinalsView();
+    callbacks.onFinalsProgress?.();
   });
 
   document.getElementById("btn-open-chronicle")?.addEventListener("click", () => {
-    phase6NoticeVisible = true;
-    document.getElementById("phase6-notice")?.classList.remove("hidden");
+    callbacks.onOpenChronicle?.();
   });
 
   document.getElementById("btn-finals-rematch")?.addEventListener("click", () => {
@@ -589,10 +587,11 @@ export async function runFinalsSimulation() {
   stopFinalsAutoplay();
   errorMessage = "";
   boxscoreMode = "game";
-  phase6NoticeVisible = false;
   state.isSimulatingFinals = true;
   state.finalsRevealedGames = 0;
   state.finalsActiveGameIndex = -1;
+  state.chronicleResult = null;
+  state.chronicleLang = null;
   renderFinalsView();
 
   try {

@@ -390,3 +390,80 @@ class FinalsSimulateResponse(BaseModel):
     games: list[FinalsGameResult]
     series_user_boxscore: list[FinalsBoxscoreLine]
     series_boss_boxscore: list[FinalsBoxscoreLine]
+
+
+# --- Fase 6: The Courtside Chronicle (OpenRouter estricto + fallback local) ---
+
+
+class ChronicleRequest(BaseModel):
+    lineup: dict[Position, str]
+    boss_id: str = "gsw-2016"
+    lang: Literal["es", "en"] = "es"
+    season_wins: int = Field(..., ge=0, le=82)
+    season_losses: int = Field(..., ge=0, le=82)
+    beat_73_9: bool
+    home_court_advantage: bool
+    expected_wins: float
+    finals_winner: Literal["user", "boss"]
+    finals_user_wins: int = Field(..., ge=0, le=4)
+    finals_boss_wins: int = Field(..., ge=0, le=4)
+    mvp: FinalsMvp
+    games: list[FinalsGameResult]
+    series_user_boxscore: list[FinalsBoxscoreLine]
+    series_boss_boxscore: list[FinalsBoxscoreLine]
+    seed: int | None = None
+
+
+class ChronicleArticle(BaseModel):
+    kicker: str = Field(..., min_length=3, max_length=120)
+    headline: str = Field(..., min_length=8, max_length=160)
+    subheadline: str = Field(..., min_length=10, max_length=280)
+    byline: str = Field(..., min_length=3, max_length=120)
+    lead_paragraph: str = Field(..., min_length=30, max_length=900)
+    tactical_paragraph: str = Field(..., min_length=30, max_length=900)
+    mvp_paragraph: str = Field(..., min_length=25, max_length=900)
+    pull_quote: str = Field(..., min_length=10, max_length=280)
+    sidebar_title: str = Field(..., min_length=3, max_length=90)
+    sidebar_bullets: list[str] = Field(..., min_length=2, max_length=5)
+
+
+class ChronicleStarterLine(BaseModel):
+    position: Position
+    name: str
+    franchise: str
+    decade: int
+    series_ppg: float
+    series_rpg: float
+    series_apg: float
+
+
+class ChronicleGameRecap(BaseModel):
+    game_number: int
+    home_team: Literal["user", "boss"]
+    user_score: int
+    boss_score: int
+    winner: Literal["user", "boss"]
+    ot_periods: int
+    top_scorer: str
+
+
+class ChronicleResponse(BaseModel):
+    source: Literal["openrouter", "fallback"]
+    model: str | None = None
+    fallback_reason: str | None = None
+    lang: Literal["es", "en"]
+    edition_number: int
+    edition_date_label: str
+    price_label: str
+    boss_id: str
+    boss_name: str
+    season_record: str
+    beat_73_9: bool
+    finals_winner: Literal["user", "boss"]
+    series_score: str
+    chemistry_score: float
+    chemistry_grade: str
+    mvp: FinalsMvp
+    article: ChronicleArticle
+    starters: list[ChronicleStarterLine]
+    games_recap: list[ChronicleGameRecap]

@@ -2,7 +2,7 @@
 
 Juego web de baloncesto NBA en el que drafteas un quinteto titular histórico por franquicia y década (desde 1980 hasta hoy) para superar el récord de **73-9** de los Golden State Warriors 2015-16 en temporada regular y derrotarlos después en unas Finales al mejor de 7 con crónicas en periódico retro (*The Courtside Chronicle*).
 
-> **Estado actual:** Fase 5 — Actos 1, 2 y 3 jugables (Draft con ruleta, Temporada de 82 partidos + histograma Montecarlo y Finales BO7 partido a partido con boxscores y MVP en el puerto `8003`).
+> **Estado actual:** Fase 6 — Experiencia completa hasta *The Courtside Chronicle* (Draft + Temporada 82P + Finales BO7 + periódico retro descargable en PNG con OpenRouter y fallback local en el puerto `8003`).
 
 ---
 
@@ -54,6 +54,7 @@ uvicorn backend.main:app --host 0.0.0.0 --port 8003 --reload
 - `POST /api/chemistry` (química explicable con 7 pilares ML y matchup opcional)
 - `POST /api/season/simulate` (temporada de 82 partidos + distribución Montecarlo)
 - `POST /api/finals/simulate` (Finales al mejor de 7 con formato `2-2-1-1-1` y MVP)
+- `POST /api/chronicle/generate` (portada retro *The Courtside Chronicle*, OpenRouter estricto + fallback local)
 
 ### Ejecutar tests
 
@@ -116,8 +117,8 @@ better-than-73-9/
 - **Fase 2:** Modelos ML de perfiles de estilo (`GaussianMixture`) y encaje de equipo (`Ridge + Gradient Boosting`) entrenados sobre las 1.314 rotaciones reales.
 - **Fase 3:** Motor de ruleta sin comodines, química explicable por ablación ML, matchup contra jefes y simulación Montecarlo calibrada.
 - **Fase 4:** Acto 1 en frontend (ruleta animada, placas 3D de equipos, cartas de jugador, 5 slots y medidor de química en vivo).
-- **Fase 5:** Actos 2 y 3 (temporada regular, histograma, Finales partido a partido). *(Actual)*
-- **Fase 6:** *The Courtside Chronicle* (plantillas fallback, OpenRouter estricto, maquetación retro y descarga PNG).
+- **Fase 5:** Actos 2 y 3 (temporada regular, histograma, Finales partido a partido).
+- **Fase 6:** *The Courtside Chronicle* (plantillas fallback, OpenRouter estricto, maquetación retro y descarga PNG). *(Actual)*
 - **Fase 7:** Modo Pesadilla (GSW 2016-17), pulido visual y pruebas completas.
 
 ---

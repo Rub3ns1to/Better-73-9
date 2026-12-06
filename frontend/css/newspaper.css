@@ -76,3 +76,77 @@
 .chronicle-col-divider {
   border-right: 1px solid rgba(35, 29, 23, 0.35);
 }
+
+.chronicle-broadsheet {
+  border: 1px solid rgba(90, 65, 34, 0.55);
+}
+
+.chronicle-ink-box {
+  border-top: 3px double #231d17;
+  border-bottom: 3px double #231d17;
+  background: rgba(255, 250, 238, 0.45);
+}
+
+.chronicle-dropcap::first-letter {
+  float: left;
+  padding-right: 7px;
+  padding-top: 2px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.1rem;
+  font-weight: 900;
+  line-height: 0.82;
+  color: #17120e;
+}
+
+.chronicle-quote-box {
+  border-top: 2px solid #231d17;
+  border-bottom: 2px solid #231d17;
+  background: rgba(255, 250, 238, 0.5);
+}
+
+.chronicle-stamp {
+  display: inline-block;
+  border: 2px solid #8f241c;
+  padding: 2px 8px;
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f241c;
+}
+
+.chronicle-roster-table th,
+.chronicle-roster-table td {
+  vertical-align: top;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  .hardwood-court,
+  .court-scrim,
+  header.scoreboard-header,
+  #game-nav-bar,
+  .no-print,
+  footer {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .chronicle-stack::before {
+    display: none !important;
+  }
+
+  .chronicle-sheet {
+    box-shadow: none !important;
+    border: 1px solid #231d17 !important;
+  }
+}

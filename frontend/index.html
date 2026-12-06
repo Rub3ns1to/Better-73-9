@@ -12,8 +12,9 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/css/app.css?v=9" />
-  <link rel="stylesheet" href="/css/newspaper.css?v=9" />
+  <link rel="stylesheet" href="/css/app.css?v=10" />
+  <link rel="stylesheet" href="/css/newspaper.css?v=10" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-400/35">
   <div class="hardwood-court"></div>
@@ -220,6 +221,13 @@
           data-i18n="draft.step_act3"
           disabled
         ></button>
+        <button
+          type="button"
+          data-nav-act="chronicle"
+          class="act-step act-step--locked"
+          data-i18n="draft.step_act4"
+          disabled
+        ></button>
       </div>
 
       <button
@@ -322,12 +330,18 @@
       <div id="finals-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
       <div id="finals-content"></div>
     </section>
+
+    <!-- Vista 4: Epílogo — The Courtside Chronicle (Periódico retro + PNG) -->
+    <section id="view-chronicle" class="hidden space-y-5">
+      <div id="chronicle-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
+      <div id="chronicle-content"></div>
+    </section>
   </main>
 
   <footer class="relative z-10 mt-10 border-t-4 border-[#f5a60b] bg-[#09203f] py-5 text-center text-xs font-medium text-[#fde68a]">
     <p data-i18n="footer.disclaimer"></p>
   </footer>
 
-  <script type="module" src="/js/main.js?v=9"></script>
+  <script type="module" src="/js/main.js?v=10"></script>
 </body>
 </html>

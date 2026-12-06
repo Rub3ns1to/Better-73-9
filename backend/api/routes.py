@@ -10,6 +10,8 @@ from backend.config import get_settings
 from backend.schemas import (
     ArchetypeMeta,
     BossInfo,
+    ChronicleRequest,
+    ChronicleResponse,
     DatasetSummary,
     DraftAutocompleteRequest,
     DraftAutocompleteResponse,
@@ -28,6 +30,7 @@ from backend.schemas import (
     SeasonSimulateResponse,
 )
 from backend.services.chemistry import evaluate_lineup
+from backend.services.chronicler import generate_chronicle
 from backend.services.data_repository import REQUIRED_DATA_FILES, get_repository
 from backend.services.draft_service import ALL_POSITIONS, autocomplete_lineup, spin_wheel
 from backend.services.matchup import evaluate_matchup
@@ -311,4 +314,24 @@ async def simulate_finals(req: FinalsSimulateRequest) -> FinalsSimulateResponse:
         user_has_home_court=req.user_has_home_court,
         n_sims=settings.sim_series,
         seed=req.seed,
+    )
+
+
+@router.post("/chronicle/generate", response_model=ChronicleResponse, tags=["game"])
+async def create_chronicle(req: ChronicleRequest) -> ChronicleResponse:
+    """Genera la portada retro de The Courtside Chronicle (OpenRouter + fallback)."""
+    repo = _require_repo()
+    lineup = _resolve_lineup(repo, req.lineup, require_full=True)
+    boss = repo.get_boss(req.boss_id)
+    if boss is None:
+        raise HTTPException(status_code=404, detail=f"Equipo jefe no encontrado: {req.boss_id}")
+
+    evaluation = evaluate_lineup(lineup)
+    matchup = evaluate_matchup(evaluation, lineup, boss)
+    return await generate_chronicle(
+        req=req,
+        lineup=lineup,
+        evaluation=evaluation,
+        matchup=matchup,
+        boss=boss,
     )
