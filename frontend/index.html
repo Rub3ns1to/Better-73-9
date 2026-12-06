@@ -12,8 +12,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/css/app.css?v=8" />
-  <link rel="stylesheet" href="/css/newspaper.css?v=8" />
+  <link rel="stylesheet" href="/css/app.css?v=9" />
+  <link rel="stylesheet" href="/css/newspaper.css?v=9" />
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-400/35">
   <div class="hardwood-court"></div>
@@ -197,24 +197,41 @@
       </section>
     </div>
 
-    <!-- Vista 1: Acto 1 — El Draft -->
-    <section id="view-draft" class="hidden space-y-5">
-      <!-- Barra de progreso de actos -->
-      <div class="arena-banner flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-white">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="act-step act-step--active" data-i18n="draft.step_act1"></span>
-          <span class="act-step" data-i18n="draft.step_act2"></span>
-          <span class="act-step" data-i18n="draft.step_act3"></span>
-        </div>
-
+    <!-- Barra compartida de actos (Draft · Temporada 82P · Finales BO7) -->
+    <div id="game-nav-bar" class="arena-banner mb-5 hidden flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-white">
+      <div class="flex flex-wrap items-center gap-2">
         <button
-          id="btn-back-landing"
           type="button"
-          class="rounded-lg border border-white/25 bg-[#06152b] px-3 py-1.5 text-xs font-semibold text-[#fde68a] transition hover:border-[#f5a60b] hover:text-white"
-          data-i18n="draft.back_landing"
+          data-nav-act="draft"
+          class="act-step act-step--active"
+          data-i18n="draft.step_act1"
+        ></button>
+        <button
+          type="button"
+          data-nav-act="season"
+          class="act-step act-step--locked"
+          data-i18n="draft.step_act2"
+          disabled
+        ></button>
+        <button
+          type="button"
+          data-nav-act="finals"
+          class="act-step act-step--locked"
+          data-i18n="draft.step_act3"
+          disabled
         ></button>
       </div>
 
+      <button
+        id="btn-back-landing"
+        type="button"
+        class="rounded-lg border border-white/25 bg-[#06152b] px-3 py-1.5 text-xs font-semibold text-[#fde68a] transition hover:border-[#f5a60b] hover:text-white"
+        data-i18n="draft.back_landing"
+      ></button>
+    </div>
+
+    <!-- Vista 1: Acto 1 — El Draft -->
+    <section id="view-draft" class="hidden space-y-5">
       <div id="draft-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
 
       <!-- Barra superior horizontal: Quinteto Titular (5 slots + acciones) -->
@@ -293,12 +310,24 @@
         <div id="chemistry-panel"></div>
       </div>
     </section>
+
+    <!-- Vista 2: Acto 2 — Temporada Regular (82 partidos + Montecarlo) -->
+    <section id="view-season" class="hidden space-y-5">
+      <div id="season-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
+      <div id="season-content"></div>
+    </section>
+
+    <!-- Vista 3: Acto 3 — Finales al Mejor de 7 (2-2-1-1-1) -->
+    <section id="view-finals" class="hidden space-y-5">
+      <div id="finals-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
+      <div id="finals-content"></div>
+    </section>
   </main>
 
   <footer class="relative z-10 mt-10 border-t-4 border-[#f5a60b] bg-[#09203f] py-5 text-center text-xs font-medium text-[#fde68a]">
     <p data-i18n="footer.disclaimer"></p>
   </footer>
 
-  <script type="module" src="/js/main.js?v=8"></script>
+  <script type="module" src="/js/main.js?v=9"></script>
 </body>
 </html>

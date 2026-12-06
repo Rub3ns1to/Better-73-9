@@ -4,9 +4,25 @@ import {
   fetchFranchises,
   fetchHealth,
 } from "/js/api.js";
-import { enterDraft, initDraftView, rerenderDraftForLang } from "/js/draft.js";
+import {
+  enterDraft,
+  initDraftView,
+  rerenderDraftForLang,
+  resetDraftAndUi,
+} from "/js/draft.js";
+import {
+  enterFinals,
+  initFinalsView,
+  rerenderFinalsForLang,
+  stopFinalsAutoplay,
+} from "/js/finals.js";
 import { getCurrentLang, initI18n, setLang, t } from "/js/i18n.js";
-import { setCatalogData, state } from "/js/state.js";
+import {
+  enterSeason,
+  initSeasonView,
+  rerenderSeasonForLang,
+} from "/js/season.js";
+import { isLineupComplete, setCatalogData, state } from "/js/state.js";
 
 let lastHealthPayload = null;
 let healthFailed = false;
@@ -48,22 +64,67 @@ function renderHealthState() {
       : t("status.chronicler_fallback");
 }
 
-function switchView(target) {
+function updateGameNavBar() {
+  const navBar = document.getElementById("game-nav-bar");
+  if (!navBar) return;
+
+  const showNav = state.view !== "landing";
+  navBar.classList.toggle("hidden", !showNav);
+  navBar.classList.toggle("flex", showNav);
+
+  const lineupReady = isLineupComplete();
+  const seasonReady = Boolean(state.seasonResult);
+  const unlocked = {
+    draft: true,
+    season: lineupReady,
+    finals: lineupReady && seasonReady,
+  };
+  const done = {
+    draft: lineupReady && state.view !== "draft",
+    season: seasonReady && state.view === "finals",
+    finals: false,
+  };
+
+  navBar.querySelectorAll("[data-nav-act]").forEach((btn) => {
+    const act = btn.getAttribute("data-nav-act");
+    const isCurrent = state.view === act;
+    const isAllowed = Boolean(unlocked[act]);
+
+    btn.disabled = !isAllowed;
+    btn.classList.toggle("act-step--active", isCurrent);
+    btn.classList.toggle("act-step--done", !isCurrent && Boolean(done[act]));
+    btn.classList.toggle("act-step--locked", !isAllowed);
+  });
+}
+
+function switchView(target, options = {}) {
+  if (state.view === "finals" && target !== "finals") {
+    stopFinalsAutoplay();
+  }
+
   state.view = target;
   const landing = document.getElementById("view-landing");
   const draft = document.getElementById("view-draft");
-  if (!landing || !draft) return;
+  const season = document.getElementById("view-season");
+  const finals = document.getElementById("view-finals");
+  if (!landing || !draft || !season || !finals) return;
+
+  landing.classList.toggle("hidden", target !== "landing");
+  draft.classList.toggle("hidden", target !== "draft");
+  season.classList.toggle("hidden", target !== "season");
+  finals.classList.toggle("hidden", target !== "finals");
+
+  updateGameNavBar();
 
   if (target === "draft") {
-    landing.classList.add("hidden");
-    draft.classList.remove("hidden");
     enterDraft();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } else {
-    draft.classList.add("hidden");
-    landing.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (target === "season") {
+    enterSeason(Boolean(options.autoRun));
+  } else if (target === "finals") {
+    enterFinals(Boolean(options.autoRun));
   }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function loadInitialData() {
@@ -100,17 +161,49 @@ async function bootstrap() {
       updateLangButtons();
       renderHealthState();
       rerenderDraftForLang();
+      rerenderSeasonForLang();
+      rerenderFinalsForLang();
     });
   });
 
   await loadInitialData();
-  initDraftView();
+
+  initDraftView({
+    onDraftUpdated: () => updateGameNavBar(),
+    onDraftReset: () => {
+      stopFinalsAutoplay();
+      updateGameNavBar();
+    },
+    onStartSeason: () => switchView("season", { autoRun: true }),
+  });
+
+  initSeasonView({
+    onSeasonSimulated: () => updateGameNavBar(),
+    onGoFinals: () => switchView("finals", { autoRun: true }),
+    onBackToDraft: () => switchView("draft"),
+  });
+
+  initFinalsView({
+    onFinalsReady: () => updateGameNavBar(),
+    onBackToSeason: () => switchView("season", { autoRun: false }),
+    onNewDraft: () => {
+      resetDraftAndUi();
+      switchView("draft");
+    },
+  });
 
   document.getElementById("btn-start-draft")?.addEventListener("click", () => {
     switchView("draft");
   });
   document.getElementById("btn-back-landing")?.addEventListener("click", () => {
     switchView("landing");
+  });
+  document.querySelectorAll("[data-nav-act]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const act = btn.getAttribute("data-nav-act");
+      if (!act || btn.disabled) return;
+      switchView(act, { autoRun: false });
+    });
   });
 }
 

@@ -34,6 +34,13 @@ export const state = {
   currentSpin: null,
   isSpinning: false,
   evaluation: null,
+  seasonResult: null,
+  isSimulatingSeason: false,
+  finalsResult: null,
+  isSimulatingFinals: false,
+  finalsRevealedGames: 0,
+  finalsActiveGameIndex: -1,
+  finalsAutoPlaying: false,
   filters: {
     q: "",
     pos: "ALL",
@@ -57,7 +64,22 @@ export function resetDraft() {
   state.currentSpin = null;
   state.isSpinning = false;
   state.evaluation = null;
+  state.seasonResult = null;
+  state.isSimulatingSeason = false;
+  state.finalsResult = null;
+  state.isSimulatingFinals = false;
+  state.finalsRevealedGames = 0;
+  state.finalsActiveGameIndex = -1;
+  state.finalsAutoPlaying = false;
   state.filters = { q: "", pos: "ALL", sort: "impact" };
+}
+
+export function getSelectedBoss() {
+  return (
+    state.bosses.find((b) => b.id === state.selectedBossId) ||
+    state.bosses[0] ||
+    null
+  );
 }
 
 export function getOpenPositions() {

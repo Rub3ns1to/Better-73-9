@@ -62,3 +62,31 @@ export function evaluateChemistry(lineupIds, bossId = "gsw-2016") {
     body: JSON.stringify({ lineup: lineupIds, boss_id: bossId }),
   });
 }
+
+export function simulateSeason(lineupIds, bossId = "gsw-2016", seed = null) {
+  return requestJson("/api/season/simulate", {
+    method: "POST",
+    body: JSON.stringify({
+      lineup: lineupIds,
+      boss_id: bossId,
+      ...(seed !== null ? { seed } : {}),
+    }),
+  });
+}
+
+export function simulateFinals(
+  lineupIds,
+  bossId = "gsw-2016",
+  userHasHomeCourt = false,
+  seed = null
+) {
+  return requestJson("/api/finals/simulate", {
+    method: "POST",
+    body: JSON.stringify({
+      lineup: lineupIds,
+      boss_id: bossId,
+      user_has_home_court: Boolean(userHasHomeCourt),
+      ...(seed !== null ? { seed } : {}),
+    }),
+  });
+}

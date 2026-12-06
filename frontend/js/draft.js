@@ -19,7 +19,7 @@ let wheel = null;
 let dom = {};
 let initialized = false;
 let errorMessage = "";
-let phase5NoticeVisible = false;
+let draftCallbacks = {};
 
 function normalizeSearch(text) {
   return String(text || "")
@@ -542,10 +542,8 @@ function renderChemistryPanel() {
   const goSeasonBtn = document.getElementById("btn-go-season");
   if (goSeasonBtn) {
     goSeasonBtn.addEventListener("click", () => {
-      phase5NoticeVisible = true;
-      const noticeEl = document.getElementById("phase5-notice");
-      if (noticeEl) {
-        noticeEl.classList.remove("hidden");
+      if (isLineupComplete()) {
+        draftCallbacks.onStartSeason?.();
       }
     });
   }
@@ -595,7 +593,7 @@ function renderMatchupBlock(matchup, lang) {
         class="btn-oakland mt-4 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-3 text-sm font-bold tracking-wide uppercase"
       >
         <span>${escapeHtml(t("draft.simulate_season_cta"))}</span>
-        <span class="shrink-0 whitespace-nowrap rounded bg-[#09203f] px-2 py-0.5 text-[10px] font-bold text-[#fde68a]">${escapeHtml(t("draft.phase5_tag"))}</span>
+        <span aria-hidden="true">&rarr;</span>
       </button>
 
       <button
@@ -605,10 +603,6 @@ function renderMatchupBlock(matchup, lang) {
       >
         ${escapeHtml(t("draft.new_draft"))}
       </button>
-
-      <p id="phase5-notice" class="${phase5NoticeVisible ? "" : "hidden "}mt-2.5 rounded-lg border border-[#f5a60b]/50 bg-[#06152b] px-3 py-2 text-xs text-[#fde68a]">
-        ${escapeHtml(t("draft.phase5_notice"))}
-      </p>
     </div>
   `;
 }
@@ -618,6 +612,7 @@ async function refreshChemistry() {
   if (Object.keys(lineupIds).length === 0) {
     state.evaluation = null;
     renderChemistryPanel();
+    draftCallbacks.onDraftUpdated?.();
     return;
   }
   try {
@@ -628,12 +623,12 @@ async function refreshChemistry() {
   }
   renderControls();
   renderChemistryPanel();
+  draftCallbacks.onDraftUpdated?.();
 }
 
 async function handleSpinClick() {
   if (state.isSpinning || state.currentSpin !== null || isLineupComplete()) return;
   errorMessage = "";
-  phase5NoticeVisible = false;
   state.isSpinning = true;
   renderControls();
   renderCandidatesPanel();
@@ -666,7 +661,6 @@ async function handleSpinClick() {
 async function handleAutocompleteClick() {
   if (state.isSpinning || isLineupComplete()) return;
   errorMessage = "";
-  phase5NoticeVisible = false;
   state.isSpinning = true;
   renderControls();
 
@@ -703,10 +697,9 @@ async function handleAutocompleteClick() {
   }
 }
 
-function handleResetClick() {
+export function resetDraftAndUi() {
   if (state.isSpinning) return;
   errorMessage = "";
-  phase5NoticeVisible = false;
   resetDraft();
   if (dom.decadeReel) {
     dom.decadeReel.textContent = "----";
@@ -714,6 +707,12 @@ function handleResetClick() {
   }
   if (wheel) wheel.draw();
   renderAll();
+  draftCallbacks.onDraftReset?.();
+  draftCallbacks.onDraftUpdated?.();
+}
+
+function handleResetClick() {
+  resetDraftAndUi();
 }
 
 async function selectCandidate(stintId, pos) {
@@ -748,7 +747,8 @@ function renderAll() {
   renderChemistryPanel();
 }
 
-export function initDraftView() {
+export function initDraftView(callbacks = {}) {
+  draftCallbacks = callbacks;
   dom = {
     activeStage: document.getElementById("draft-active-stage"),
     wheelCanvas: document.getElementById("draft-wheel"),

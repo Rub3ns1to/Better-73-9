@@ -362,6 +362,23 @@ body {
   border-color: var(--wb-gold);
 }
 
+.act-step--done {
+  background: rgba(245, 166, 11, 0.18);
+  color: #fde68a;
+  border-color: rgba(245, 166, 11, 0.55);
+  cursor: pointer;
+}
+
+.act-step--done:hover {
+  background: rgba(245, 166, 11, 0.32);
+  color: #ffffff;
+}
+
+.act-step--locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
 /* Cartas de jugador y estadísticas */
 .player-card {
   background: rgba(255, 255, 255, 0.94);
@@ -514,3 +531,51 @@ body {
 .grade-badge--b { background: #0284c7; color: #ffffff; }
 .grade-badge--c { background: #d97706; color: #ffffff; }
 .grade-badge--d { background: #c9362b; color: #ffffff; }
+
+/* Acto 3: Finales partido a partido y boxscores */
+.game-slot {
+  border: 2px solid rgba(9, 32, 63, 0.16);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--wb-navy);
+}
+
+.game-slot--win {
+  border-color: #15803d;
+  background: #f0fdf4;
+  color: #14532d;
+  cursor: pointer;
+}
+
+.game-slot--loss {
+  border-color: rgba(201, 54, 43, 0.45);
+  background: #fef2f2;
+  color: #7f1d1d;
+  cursor: pointer;
+}
+
+.game-slot--active {
+  box-shadow: 0 0 0 3px var(--wb-gold), 0 8px 16px -8px rgba(9, 32, 63, 0.35);
+  transform: translateY(-2px);
+}
+
+.game-slot--pending {
+  border-style: dashed;
+  border-color: rgba(9, 32, 63, 0.25);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.game-slot--muted {
+  border-style: dashed;
+  border-color: rgba(9, 32, 63, 0.12);
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 0.65;
+}
+
+.boxscore-table th,
+.boxscore-table td {
+  white-space: nowrap;
+}
+
+.boxscore-table td:nth-child(2) {
+  white-space: normal;
+}
