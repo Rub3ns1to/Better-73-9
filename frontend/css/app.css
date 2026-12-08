@@ -579,3 +579,71 @@ body {
 .boxscore-table td:nth-child(2) {
   white-space: normal;
 }
+
+/* Fase 7: Selector de jefes, Modo Pesadilla y transiciones */
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-fade:not(.hidden) {
+  animation: viewFadeIn 0.22s ease-out;
+}
+
+.boss-card {
+  background: rgba(255, 252, 245, 0.94);
+  border: 2px solid rgba(9, 32, 63, 0.18);
+  box-shadow: 0 12px 26px -14px rgba(9, 32, 63, 0.35);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.boss-card:hover {
+  transform: translateY(-2px);
+}
+
+.boss-card--selected {
+  border-color: var(--wb-gold);
+  box-shadow: 0 0 0 3px rgba(245, 166, 11, 0.28), 0 16px 28px -14px rgba(9, 32, 63, 0.4);
+}
+
+.boss-card--nightmare.boss-card--selected {
+  border-color: #c9362b;
+  box-shadow: 0 0 0 3px rgba(201, 54, 43, 0.25), 0 16px 28px -14px rgba(201, 54, 43, 0.38);
+}
+
+.nightmare-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid #fca5a5;
+  background: linear-gradient(135deg, #991b1b 0%, #c9362b 100%);
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.btn-nightmare {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  color: #ffffff;
+  border: 1px solid #fca5a5;
+  box-shadow: 0 8px 18px -10px rgba(185, 28, 28, 0.65);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-nightmare:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+body[data-boss-mode="nightmare"] .arena-banner {
+  border-bottom-color: #ef4444;
+}

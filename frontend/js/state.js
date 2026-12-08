@@ -2,15 +2,24 @@
 
 export const POSITIONS = ["PG", "SG", "SF", "PF", "C"];
 const UNLOCKED_KEY = "bt739.unlocked";
+const DEFEATED_KEY = "bt739.defeated";
 
-function loadUnlockedBosses() {
+function loadIdList(key) {
   try {
-    const raw = localStorage.getItem(UNLOCKED_KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
+  }
+}
+
+function saveIdList(key, items) {
+  try {
+    localStorage.setItem(key, JSON.stringify(items));
+  } catch {
+    // Ignorar si localStorage no está disponible.
   }
 }
 
@@ -22,7 +31,8 @@ export const state = {
   archetypesById: {},
   bosses: [],
   selectedBossId: "gsw-2016",
-  unlockedBossIds: loadUnlockedBosses(),
+  unlockedBossIds: loadIdList(UNLOCKED_KEY),
+  defeatedBossIds: loadIdList(DEFEATED_KEY),
   lineup: {
     PG: null,
     SG: null,
@@ -118,12 +128,48 @@ export function isLineupComplete() {
   return getOpenPositions().length === 0;
 }
 
+export function isBossUnlocked(bossId) {
+  const boss = state.bosses.find((b) => b.id === bossId);
+  if (boss && !boss.unlock) return true;
+  if (!boss && bossId === "gsw-2016") return true;
+  return state.unlockedBossIds.includes(bossId);
+}
+
+export function isBossDefeated(bossId) {
+  return state.defeatedBossIds.includes(bossId);
+}
+
 export function unlockBoss(bossId) {
   if (!bossId || state.unlockedBossIds.includes(bossId)) return;
   state.unlockedBossIds = [...state.unlockedBossIds, bossId];
-  try {
-    localStorage.setItem(UNLOCKED_KEY, JSON.stringify(state.unlockedBossIds));
-  } catch {
-    // Ignorar si localStorage no está disponible.
+  saveIdList(UNLOCKED_KEY, state.unlockedBossIds);
+}
+
+export function markBossDefeated(bossId) {
+  if (!bossId || state.defeatedBossIds.includes(bossId)) return;
+  state.defeatedBossIds = [...state.defeatedBossIds, bossId];
+  saveIdList(DEFEATED_KEY, state.defeatedBossIds);
+}
+
+export function selectBoss(bossId) {
+  if (!bossId || state.selectedBossId === bossId) {
+    if (typeof document !== "undefined" && document.body) {
+      document.body.dataset.bossMode = bossId === "gsw-2017" ? "nightmare" : "standard";
+    }
+    return;
+  }
+  state.selectedBossId = bossId;
+  state.seasonResult = null;
+  state.isSimulatingSeason = false;
+  state.finalsResult = null;
+  state.isSimulatingFinals = false;
+  state.finalsRevealedGames = 0;
+  state.finalsActiveGameIndex = -1;
+  state.finalsAutoPlaying = false;
+  state.chronicleResult = null;
+  state.chronicleLang = null;
+  state.isGeneratingChronicle = false;
+  if (typeof document !== "undefined" && document.body) {
+    document.body.dataset.bossMode = bossId === "gsw-2017" ? "nightmare" : "standard";
   }
 }

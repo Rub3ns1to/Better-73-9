@@ -6,6 +6,7 @@ import {
   getLineupIds,
   getSelectedBoss,
   isLineupComplete,
+  markBossDefeated,
   state,
   unlockBoss,
 } from "/js/state.js";
@@ -38,8 +39,13 @@ export function stopFinalsAutoplay() {
 function checkUnlockAfterReveal() {
   const f = state.finalsResult;
   if (!f) return;
-  if (state.finalsRevealedGames >= f.games.length && f.unlocked_boss_id) {
-    unlockBoss(f.unlocked_boss_id);
+  if (state.finalsRevealedGames >= f.games.length) {
+    if (f.winner === "user") {
+      markBossDefeated(f.boss_id);
+    }
+    if (f.unlocked_boss_id) {
+      unlockBoss(f.unlocked_boss_id);
+    }
   }
 }
 
@@ -126,6 +132,21 @@ function renderScoreboardAndActions(f) {
     const unlockBadge =
       f.unlocked_boss_id === "gsw-2017"
         ? `<span class="mt-2 inline-block rounded-full border border-amber-300/60 bg-[#c9362b] px-3 py-0.5 text-[11px] font-bold text-white">${escapeHtml(t("finals.unlocked_nightmare"))}</span>`
+        : f.boss_id === "gsw-2017" && f.winner === "user"
+        ? `<span class="mt-2 inline-block rounded-full border border-amber-300/60 bg-emerald-700 px-3 py-0.5 text-[11px] font-bold text-white">${escapeHtml(t("finals.nightmare_conquered"))}</span>`
+        : "";
+
+    const challengeNightmareBtn =
+      f.boss_id === "gsw-2016" && f.winner === "user"
+        ? `
+          <button
+            id="btn-challenge-nightmare"
+            type="button"
+            class="btn-nightmare rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider uppercase"
+          >
+            ${escapeHtml(t("finals.btn_challenge_nightmare"))}
+          </button>
+        `
         : "";
 
     actionBarHtml = `
@@ -149,6 +170,7 @@ function renderScoreboardAndActions(f) {
               <span>${escapeHtml(t("finals.btn_chronicle"))}</span>
               <span aria-hidden="true">&rarr;</span>
             </button>
+            ${challengeNightmareBtn}
             <button
               id="btn-finals-rematch"
               type="button"
@@ -544,6 +566,11 @@ function renderFinalsView() {
 
   document.getElementById("btn-open-chronicle")?.addEventListener("click", () => {
     callbacks.onOpenChronicle?.();
+  });
+
+  document.getElementById("btn-challenge-nightmare")?.addEventListener("click", () => {
+    stopFinalsAutoplay();
+    callbacks.onChallengeNightmare?.();
   });
 
   document.getElementById("btn-finals-rematch")?.addEventListener("click", () => {

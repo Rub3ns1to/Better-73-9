@@ -17,6 +17,14 @@ let errorMessage = "";
 let callbacks = {};
 let countUpRaf = null;
 
+function formatTemplate(template, vars) {
+  let out = String(template || "");
+  for (const [k, v] of Object.entries(vars)) {
+    out = out.replaceAll(`{${k}}`, String(v));
+  }
+  return out;
+}
+
 function formatSigned(val, decimals = 1) {
   const num = Number(val || 0);
   const sign = num > 0 ? "+" : "";
@@ -207,11 +215,15 @@ function renderSeasonView(animateCounter = false) {
   }
 
   const boss = getSelectedBoss();
-  const bossLabel = boss ? `${boss.name} (${boss.record.wins}-${boss.record.losses})` : "GSW (73-9)";
+  const isNightmare = boss?.tier === "nightmare";
+  const bossRecStr = `${s.boss_record_wins}-${82 - s.boss_record_wins}`;
+  const bossLabel = boss ? `${boss.name} (${bossRecStr})` : `GSW (${bossRecStr})`;
   const hasHca = Boolean(s.home_court_advantage);
   const milestoneCls = hasHca
     ? "border-[#f5a60b] bg-emerald-950/60 text-emerald-200"
     : "border-[#c9362b]/60 bg-[#06152b] text-[#fde68a]";
+  const scoreboardBorder = isNightmare ? "border-[#ef4444]" : "border-[#f5a60b]";
+  const tplVars = { record: bossRecStr, target: s.target_wins_for_hca };
 
   dom.content.innerHTML = `
     ${renderStartingFiveStrip()}
@@ -219,7 +231,7 @@ function renderSeasonView(animateCounter = false) {
     <div class="mt-5 grid items-stretch gap-5 lg:grid-cols-12">
       <!-- Marcador oficial 82 partidos -->
       <div class="lg:col-span-5">
-        <div class="flex h-full flex-col justify-between rounded-2xl border-2 border-[#f5a60b] bg-[#09203f] p-5 text-white shadow-xl">
+        <div class="flex h-full flex-col justify-between rounded-2xl border-2 ${scoreboardBorder} bg-[#09203f] p-5 text-white shadow-xl">
           <div>
             <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
               <span class="text-xs font-bold tracking-wider text-[#fde68a] uppercase">${escapeHtml(t("season.scoreboard_title"))}</span>
@@ -263,7 +275,7 @@ function renderSeasonView(animateCounter = false) {
                 ${escapeHtml(t(hasHca ? "season.hca_unlocked_title" : "season.hca_missed_title"))}
               </p>
               <p class="mt-1 text-xs leading-relaxed opacity-90">
-                ${escapeHtml(t(hasHca ? "season.hca_unlocked_desc" : "season.hca_missed_desc"))}
+                ${escapeHtml(formatTemplate(t(hasHca ? "season.hca_unlocked_desc" : "season.hca_missed_desc"), tplVars))}
               </p>
             </div>
           </div>
@@ -324,7 +336,7 @@ function renderSeasonView(animateCounter = false) {
                 <span class="stat-mini__val">${s.expected_wins.toFixed(1)} <span class="text-[11px] font-semibold text-[#09203f]/65">±${s.wins_std.toFixed(1)}</span></span>
               </div>
               <div class="stat-mini">
-                <span class="stat-mini__lbl">${escapeHtml(t("season.mc_prob_beat"))}</span>
+                <span class="stat-mini__lbl">${escapeHtml(formatTemplate(t("season.mc_prob_beat"), tplVars))}</span>
                 <span class="stat-mini__val text-[#c9362b]">${(s.p_beat_boss_record * 100).toFixed(1)}%</span>
               </div>
               <div class="stat-mini">

@@ -104,7 +104,10 @@ def build_fallback_article(
     """Genera una crónica retro bilingüe rica sin llamadas externas."""
     lang: Literal["es", "en"] = req.lang
     user_won = req.finals_winner == "user"
-    double_crown = req.beat_73_9 and user_won
+    is_nightmare = boss.tier == "nightmare"
+    target_wins = boss.record.wins + 1
+    beat_boss_record = req.season_wins >= target_wins or req.home_court_advantage
+    double_crown = beat_boss_record and user_won
     record_str = f"{req.season_wins}-{req.season_losses}"
     boss_record_str = f"{boss.record.wins}-{boss.record.losses}"
     series_str = f"{req.finals_user_wins}-{req.finals_boss_wins}"
@@ -126,7 +129,67 @@ def build_fallback_article(
         ]
         byline = bylines[seed % len(bylines)]
 
-        if double_crown:
+        if is_nightmare:
+            if double_crown:
+                kicker = "MODO PESADILLA · ¡HAZANA INMORTAL!"
+                headline = f"¡TUMBAN A LOS HAMPTONS FIVE EN {games_played} PARTIDOS!"
+                subheadline = (
+                    f"Tras alcanzar un {record_str} (por encima del {boss_record_str}), "
+                    f"tu quinteto derrota a Curry, Kevin Durant y {boss.name} {boss.season_label} por {series_str}."
+                )
+                lead = (
+                    f"Parecía imposible doblegar al bloque de los cuatro All-Stars con Kevin Durant y el 16-1 de Playoffs. "
+                    f"Sin embargo, tras firmar un {record_str} para amarrar el factor cancha, tu quinteto impuso su ley y cerró el {series_str}"
+                    + (
+                        f" con un {clinch.user_score}-{clinch.boss_score} en el Partido {clinch.game_number}."
+                        if clinch
+                        else "."
+                    )
+                )
+                quote = f"«Ni con Kevin Durant ni con la muerte táctica de los Hamptons Five cedió nuestra química de {evaluation.chemistry_score:.1f}.»"
+            elif user_won:
+                kicker = "MODO PESADILLA · ¡ASALTO EN EL ORACLE!"
+                headline = f"¡CAEN LOS WARRIORS DE DURANT ({series_str})!"
+                subheadline = (
+                    f"Aunque cerraron en {record_str} sin ventaja de campo, tus leyendas asaltan "
+                    f"el trono de {boss.name} {boss.season_label} en {games_played} duelos."
+                )
+                lead = (
+                    f"Sin la ventaja de campo ({record_str} frente al {boss_record_str}), el reto ante los Hamptons Five exigía perfección. "
+                    f"Con {anchor_player.name} al mando, tu equipo resistió cada ráfaga de Curry y Durant para sellar el {series_str}"
+                    + (
+                        f" tras el {clinch.user_score}-{clinch.boss_score} del Partido {clinch.game_number}."
+                        if clinch
+                        else "."
+                    )
+                )
+                quote = "«Ganar sin factor cancha en la era de los Hamptons Five vale por dos campeonatos.»"
+            elif beat_boss_record:
+                kicker = "MODO PESADILLA · CRÓNICA FINAL"
+                headline = f"BRILLANTE {record_str}, PERO LOS HAMPTONS FIVE REINAN ({req.finals_boss_wins}-{req.finals_user_wins})"
+                subheadline = (
+                    f"Pese a asegurar ventaja de pista en 82 partidos, {boss.name} {boss.season_label} "
+                    f"sobrevivió en {games_played} duelos con su arsenal exterior."
+                )
+                lead = (
+                    f"Alcanzar el {record_str} dio el factor cancha ante el gigante del {boss_record_str}, "
+                    f"pero el poder ofensivo de Curry, Klay Thompson y Kevin Durant terminó inclinando la serie "
+                    f"por {req.finals_boss_wins}-{req.finals_user_wins}."
+                )
+                quote = f"«El {record_str} fue titánico, pero la versión {boss.season_label} de Oakland apenas concede margen.»"
+            else:
+                kicker = "MODO PESADILLA · DINASTÍA IMPLACABLE"
+                headline = f"LOS WARRIORS DE DURANT IMPONEN SU LEY ({req.finals_boss_wins}-{req.finals_user_wins})"
+                subheadline = (
+                    f"Tras un {record_str} insuficiente ante el umbral del {target_wins}W, "
+                    f"{boss.name} {boss.season_label} defiende su corona en {games_played} partidos."
+                )
+                lead = (
+                    f"Enfrentar a los Hamptons Five sin factor cancha fue escalar el Everest sin oxígeno. "
+                    f"Tu quinteto compitió tras su {record_str} regular, pero Oakland cerró el pulso {req.finals_boss_wins}-{req.finals_user_wins}."
+                )
+                quote = f"«Con {evaluation.chemistry_score:.1f} de química plantamos cara al proyecto más letal de la década.»"
+        elif double_crown:
             kicker = "EDICIÓN HISTÓRICA · DOBLETE HISTÓRICO"
             headline = (
                 "INMORTALES: ¡EL QUINTETO DE LEYENDA FIRMA EL DOBLETE HISTÓRICO!"
@@ -138,7 +201,7 @@ def build_fallback_article(
                 f"tu quinteto sella las Finales por {series_str} ante {boss.name}."
             )
             lead = (
-                f"Primero cayó la marca de las 73 victorias ({record_str}) y anoche se completó la obra en Oakland. "
+                f"Primero cayó la marca de las {boss.record.wins} victorias ({record_str}) y anoche se completó la obra en Oakland. "
                 f"Con el factor cancha ganado a pulso durante 82 partidos, tu quinteto dominó el pulso definitivo "
                 f"para cerrar la serie {series_str}"
                 + (
@@ -158,7 +221,7 @@ def build_fallback_article(
                 f"tu quinteto asalta la serie {series_str} frente a {boss.name}."
             )
             lead = (
-                f"No hizo falta alcanzar las 74 victorias en invierno para reinar en junio. "
+                f"No hizo falta alcanzar las {target_wins} victorias en invierno para reinar en junio. "
                 f"Pese al {record_str} y a abrir la eliminatoria en territorio hostil, el quinteto encabezado por "
                 f"{anchor_player.name} ({anchor_player.franchise} {anchor_player.decade}s) impuso su ley y selló el {series_str}"
                 + (
@@ -167,8 +230,8 @@ def build_fallback_article(
                     else "."
                 )
             )
-            quote = f"«Sin el factor cancha a favor, cada partido en el Oracle fue una prueba de carácter para el vestuario.»"
-        elif req.beat_73_9:
+            quote = "«Sin el factor cancha a favor, cada partido en el Oracle fue una prueba de carácter para el vestuario.»"
+        elif beat_boss_record:
             kicker = "CRÓNICA DE UN ASALTO FRUSTRADO"
             headline = f"RÉCORD EN ENERO ({record_str}), CORONA PARA OAKLAND ({series_str})"
             subheadline = (
@@ -189,7 +252,7 @@ def build_fallback_article(
                 f"en {games_played} partidos ante {boss.name}."
             )
             lead = (
-                f"Sin la ventaja de campo que otorga superar las 73 victorias, el reto en el Oracle Arena fue cuesta arriba. "
+                f"Sin la ventaja de campo que otorga superar las {boss.record.wins} victorias, el reto en el Oracle Arena fue cuesta arriba. "
                 f"Tu bloque peleó cada posesión tras el {record_str} de temporada regular, pero {boss.name} "
                 f"impuso su ritmo hasta cerrar la serie {req.finals_boss_wins}-{req.finals_user_wins}."
             )
@@ -249,12 +312,73 @@ def build_fallback_article(
     ]
     byline = bylines_en[seed % len(bylines_en)]
 
-    if double_crown:
+    if is_nightmare:
+        if double_crown:
+            kicker = "NIGHTMARE MODE · IMMORTAL CONQUEST"
+            headline = f"HAMPTONS FIVE TOPPLED IN {games_played} AFTER {record_str} SEASON!"
+            subheadline = (
+                f"After beating {boss_record_str} over 82 games, your legends take down Curry, "
+                f"Kevin Durant, and {boss.name} {boss.season_label} {series_str}."
+            )
+            lead = (
+                f"Stopping four All-Stars fresh off a 16-1 playoff run looked impossible. "
+                f"Yet after posting a {record_str} record for home court, your drafted squad controlled the tempo "
+                f"to win {series_str}"
+                + (
+                    f" behind a {clinch.user_score}-{clinch.boss_score} Game {clinch.game_number} triumph."
+                    if clinch
+                    else "."
+                )
+            )
+            quote = f"\"Even Kevin Durant's Hamptons Five could not crack our {evaluation.chemistry_score:.1f} chemistry.\""
+        elif user_won:
+            kicker = "NIGHTMARE UPSET · MIRACLE IN OAKLAND"
+            headline = f"DURANT'S WARRIORS DETHRONED IN {games_played} GAMES ({series_str})!"
+            subheadline = (
+                f"Despite finishing {record_str} without home court, your unit shocks "
+                f"{boss.name} {boss.season_label} on the Finals stage."
+            )
+            lead = (
+                f"Facing the Hamptons Five on the road demanded flawless execution. "
+                f"Anchored by {anchor_player.name} ({anchor_player.franchise} {anchor_player.decade}s), "
+                f"your roster weathered Golden State's barrages to clinch {series_str}"
+                + (
+                    f" with a {clinch.user_score}-{clinch.boss_score} Game {clinch.game_number} win."
+                    if clinch
+                    else "."
+                )
+            )
+            quote = "\"Stealing the series from the Hamptons Five without home court defies basketball gravity.\""
+        elif beat_boss_record:
+            kicker = "NIGHTMARE FINALS · DYNASTY SURVIVES"
+            headline = f"{record_str} IN WINTER, HAMPTONS FIVE TAKE JUNE ({req.finals_boss_wins}-{req.finals_user_wins})"
+            subheadline = (
+                f"Though your squad locked up home court beyond {boss_record_str}, {boss.name} {boss.season_label} "
+                f"prevailed in {games_played} Finals battles."
+            )
+            lead = (
+                f"Carrying a {record_str} mark gave you Game 1 at home, yet the two-way firepower of Stephen Curry, "
+                f"Klay Thompson, and Kevin Durant proved too heavy across {games_played} games ({req.finals_boss_wins}-{req.finals_user_wins})."
+            )
+            quote = f"\"A {record_str} sprint earned home court, but the {boss.season_label} juggernaut punished every slip.\""
+        else:
+            kicker = "NIGHTMARE MODE · UNTOUCHABLE JUGGERNAUT"
+            headline = f"HAMPTONS FIVE REIGN IN OAKLAND ({req.finals_boss_wins}-{req.finals_user_wins})"
+            subheadline = (
+                f"Short of the {target_wins}-win home-court bar ({record_str}), your five fell in {games_played} "
+                f"to {boss.name} {boss.season_label}."
+            )
+            lead = (
+                f"Entering Oracle Arena without home-floor edge against the {boss.season_label} Warriors left no margin. "
+                f"Your squad battled after a {record_str} campaign, but Golden State closed out {req.finals_boss_wins}-{req.finals_user_wins}."
+            )
+            quote = f"\"With {evaluation.chemistry_score:.1f} chemistry we threw our best punch at basketball's ultimate Nightmare.\""
+    elif double_crown:
         kicker = "HISTORIC DOUBLE · COLLECTOR'S EDITION"
         headline = (
             "IMMORTAL FIVE: RECORD SHATTERED AND RING CLAIMED IN OAKLAND!"
             if games_played <= 5
-            else f"DYNASTY DETHRONED IN {games_played} GAMES AFTER 74+ WIN SEASON!"
+            else f"DYNASTY DETHRONED IN {games_played} GAMES AFTER {target_wins}+ WIN SEASON!"
         )
         subheadline = (
             f"After topping {boss_record_str} with a {record_str} regular season, "
@@ -279,7 +403,7 @@ def build_fallback_article(
             f"your starters conquer {boss.name} {series_str} on the championship stage."
         )
         lead = (
-            f"You do not need 74 winter wins to rule June. Even after finishing {record_str} and starting the Finals "
+            f"You do not need {target_wins} winter wins to rule June. Even after finishing {record_str} and starting the Finals "
             f"on the road, a unit anchored by {anchor_player.name} ({anchor_player.franchise} {anchor_player.decade}s) "
             f"stormed Oakland to seal the {series_str} upset"
             + (
@@ -289,7 +413,7 @@ def build_fallback_article(
             )
         )
         quote = "\"Starting without home court only sharpened our locker-room resolve when every possession counted.\""
-    elif req.beat_73_9:
+    elif beat_boss_record:
         kicker = "HEARTBREAK IN JUNE · SPLIT VERDICT"
         headline = f"REGULAR-SEASON KINGS ({record_str}), OAKLAND KEEPS CROWN ({req.finals_boss_wins}-{req.finals_user_wins})"
         subheadline = (
@@ -310,7 +434,7 @@ def build_fallback_article(
             f"to {boss.name}."
         )
         lead = (
-            f"Without the home-floor cushion of 74 regular-season victories, the climb at Oracle Arena proved steep. "
+            f"Without the home-floor cushion of {target_wins} regular-season victories, the climb at Oracle Arena proved steep. "
             f"Your five traded punches from start to finish, yet {boss.name} closed out the Best-of-7 series "
             f"{req.finals_boss_wins}-{req.finals_user_wins}."
         )

@@ -170,7 +170,7 @@ def test_phase6_frontend_chronicle_assets() -> None:
     assert 'id="view-chronicle"' in root.text
     assert 'data-nav-act="chronicle"' in root.text
     assert "html2canvas" in root.text
-    assert "?v=10" in root.text
+    assert "?v=11" in root.text
 
     chronicle_js = client.get("/js/chronicle.js")
     assert chronicle_js.status_code == 200

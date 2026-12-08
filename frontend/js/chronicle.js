@@ -174,6 +174,19 @@ function renderChronicleView() {
     )
     .join("");
 
+  const nightmareActionBtn =
+    c.boss_id === "gsw-2016" && c.finals_winner === "user"
+      ? `
+        <button
+          id="btn-chronicle-nightmare"
+          type="button"
+          class="btn-nightmare rounded-xl px-3.5 py-2 text-xs font-bold uppercase"
+        >
+          ${escapeHtml(t("chronicle.btn_challenge_nightmare"))}
+        </button>
+      `
+      : "";
+
   dom.content.innerHTML = `
     <!-- Barra de herramientas fuera del área exportable -->
     <div class="no-print court-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
@@ -218,6 +231,7 @@ function renderChronicleView() {
         >
           ${escapeHtml(t("chronicle.btn_back_finals"))}
         </button>
+        ${nightmareActionBtn}
         <button
           id="btn-chronicle-new-draft"
           type="button"
@@ -361,6 +375,9 @@ function renderChronicleView() {
   });
   document.getElementById("btn-chronicle-back-finals")?.addEventListener("click", () => {
     callbacks.onBackToFinals?.();
+  });
+  document.getElementById("btn-chronicle-nightmare")?.addEventListener("click", () => {
+    callbacks.onChallengeNightmare?.();
   });
   document.getElementById("btn-chronicle-new-draft")?.addEventListener("click", () => {
     callbacks.onNewDraft?.();

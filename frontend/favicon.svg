@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="ballGrad" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="48%" stop-color="#d95b16" />
+      <stop offset="100%" stop-color="#7c2d12" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#09203f" />
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#f5a60b" stroke-width="3" />
+  <circle cx="32" cy="32" r="21.5" fill="url(#ballGrad)" stroke="#1b120c" stroke-width="2" />
+  <path d="M10.8 32 H53.2" stroke="#1b120c" stroke-width="2.3" stroke-linecap="round" fill="none" />
+  <path d="M32 10.8 V53.2" stroke="#1b120c" stroke-width="2.3" stroke-linecap="round" fill="none" />
+  <path d="M17.5 16.5 C25 25, 25 39, 17.5 47.5" stroke="#1b120c" stroke-width="2.3" stroke-linecap="round" fill="none" />
+  <path d="M46.5 16.5 C39 25, 39 39, 46.5 47.5" stroke="#1b120c" stroke-width="2.3" stroke-linecap="round" fill="none" />
+  <ellipse cx="25" cy="21" rx="5.5" ry="2.6" transform="rotate(-28 25 21)" fill="#ffffff" fill-opacity="0.22" />
+</svg>

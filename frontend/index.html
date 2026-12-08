@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09203f" />
+  <meta
+    name="description"
+    content="Better than 73-9: NBA historical franchise & decade wheel draft, 82-game Monte Carlo season, and Best-of-7 Finals vs. Golden State."
+  />
   <title>Better than 73-9</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/img/basketball.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,8 +19,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/css/app.css?v=10" />
-  <link rel="stylesheet" href="/css/newspaper.css?v=10" />
+  <link rel="stylesheet" href="/css/app.css?v=11" />
+  <link rel="stylesheet" href="/css/newspaper.css?v=11" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-400/35">
@@ -23,7 +30,11 @@
   <!-- Header estilo marcador retro Oakland We Believe -->
   <header class="scoreboard-header relative z-10 text-white">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-      <div class="flex items-center gap-3">
+      <button
+        id="btn-header-home"
+        type="button"
+        class="flex items-center gap-3 text-left transition hover:opacity-90 focus:outline-none"
+      >
         <div class="header-ball-badge">
           <img src="/img/basketball.png" alt="Balón NBA" />
         </div>
@@ -31,7 +42,7 @@
           <span class="font-display text-lg font-bold tracking-wide text-white uppercase">Better than 73-9</span>
           <p class="text-xs text-[#fde68a]" data-i18n="header.tagline"></p>
         </div>
-      </div>
+      </button>
 
       <div class="flex flex-wrap items-center gap-3">
         <!-- Server Health Pill -->
@@ -158,6 +169,9 @@
         </div>
       </section>
 
+      <!-- Boss Selector & Nightmare Mode (GSW 2015-16 vs. 2016-17 Hamptons Five) -->
+      <section id="boss-selector-landing" class="mt-10"></section>
+
       <!-- 3 Acts Section -->
       <section class="mt-12">
         <div class="arena-banner mb-6 flex items-end justify-between rounded-xl px-5 py-4 text-white">
@@ -230,17 +244,20 @@
         ></button>
       </div>
 
-      <button
-        id="btn-back-landing"
-        type="button"
-        class="rounded-lg border border-white/25 bg-[#06152b] px-3 py-1.5 text-xs font-semibold text-[#fde68a] transition hover:border-[#f5a60b] hover:text-white"
-        data-i18n="draft.back_landing"
-      ></button>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="nav-boss-pill" class="flex items-center gap-2"></div>
+        <button
+          id="btn-back-landing"
+          type="button"
+          class="rounded-lg border border-white/25 bg-[#06152b] px-3 py-1.5 text-xs font-semibold text-[#fde68a] transition hover:border-[#f5a60b] hover:text-white"
+          data-i18n="draft.back_landing"
+        ></button>
+      </div>
     </div>
 
     <!-- Vista 1: Acto 1 — El Draft -->
-    <section id="view-draft" class="hidden space-y-5">
-      <div id="draft-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
+    <section id="view-draft" class="view-fade hidden space-y-5">
+      <div id="draft-error" aria-live="polite" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
 
       <!-- Barra superior horizontal: Quinteto Titular (5 slots + acciones) -->
       <div class="court-card rounded-2xl p-4 sm:p-5">
@@ -320,20 +337,20 @@
     </section>
 
     <!-- Vista 2: Acto 2 — Temporada Regular (82 partidos + Montecarlo) -->
-    <section id="view-season" class="hidden space-y-5">
-      <div id="season-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
+    <section id="view-season" class="view-fade hidden space-y-5">
+      <div id="season-error" aria-live="polite" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
       <div id="season-content"></div>
     </section>
 
     <!-- Vista 3: Acto 3 — Finales al Mejor de 7 (2-2-1-1-1) -->
-    <section id="view-finals" class="hidden space-y-5">
-      <div id="finals-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
+    <section id="view-finals" class="view-fade hidden space-y-5">
+      <div id="finals-error" aria-live="polite" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
       <div id="finals-content"></div>
     </section>
 
     <!-- Vista 4: Epílogo — The Courtside Chronicle (Periódico retro + PNG) -->
-    <section id="view-chronicle" class="hidden space-y-5">
-      <div id="chronicle-error" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
+    <section id="view-chronicle" class="view-fade hidden space-y-5">
+      <div id="chronicle-error" aria-live="polite" class="hidden rounded-xl border-2 border-[#c9362b] bg-red-50 px-4 py-3 text-xs font-bold text-[#a6281f]"></div>
       <div id="chronicle-content"></div>
     </section>
   </main>
@@ -342,6 +359,6 @@
     <p data-i18n="footer.disclaimer"></p>
   </footer>
 
-  <script type="module" src="/js/main.js?v=10"></script>
+  <script type="module" src="/js/main.js?v=11"></script>
 </body>
 </html>

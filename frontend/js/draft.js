@@ -6,6 +6,7 @@ import {
   POSITIONS,
   getLineupIds,
   getOpenPositions,
+  getSelectedBoss,
   getTakenPlayerIds,
   getTakenStintIds,
   isLineupComplete,
@@ -556,6 +557,16 @@ function renderChemistryPanel() {
 
 function renderMatchupBlock(matchup, lang) {
   const summary = lang === "en" ? matchup.summary_en : matchup.summary_es;
+  const boss = getSelectedBoss();
+  const isNightmare = boss?.tier === "nightmare";
+  const bossRec = boss ? `${boss.record.wins}-${boss.record.losses}` : "73-9";
+  const cardCls = isNightmare
+    ? "rounded-xl border-2 border-[#ef4444] bg-[#09203f] p-4 text-white shadow-lg"
+    : "rounded-xl border-2 border-[#09203f] bg-[#09203f] p-4 text-white shadow-md";
+  const nightmarePill = isNightmare
+    ? `<span class="nightmare-pill">${escapeHtml(t("draft.nightmare_badge"))}</span>`
+    : "";
+
   const factorsHtml = (matchup.factors || [])
     .map((f) => {
       const label = lang === "en" ? f.label_en : f.label_es;
@@ -575,14 +586,17 @@ function renderMatchupBlock(matchup, lang) {
     .join("");
 
   return `
-    <div class="rounded-xl border-2 border-[#09203f] bg-[#09203f] p-4 text-white shadow-md">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-[11px] font-bold tracking-wider text-[#fde68a] uppercase">${escapeHtml(t("draft.matchup_title"))}</span>
+    <div class="${cardCls}">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold tracking-wider text-[#fde68a] uppercase">${escapeHtml(t("draft.matchup_title"))}</span>
+          ${nightmarePill}
+        </div>
         <span class="rounded bg-[#f5a60b] px-2 py-0.5 font-display text-xs font-bold text-[#09203f]">
           ${formatSigned(matchup.matchup_nr_delta, 2)} NR
         </span>
       </div>
-      <p class="mt-1 font-display text-lg font-bold uppercase">${escapeHtml(matchup.boss_name)} (73-9)</p>
+      <p class="mt-1 font-display text-lg font-bold uppercase">${escapeHtml(matchup.boss_name)} (${escapeHtml(bossRec)})</p>
       <p class="mt-1 text-xs text-slate-200">${escapeHtml(summary)}</p>
 
       <div class="mt-3 space-y-1.5">${factorsHtml}</div>
@@ -789,4 +803,13 @@ export function enterDraft() {
 export function rerenderDraftForLang() {
   if (!initialized) return;
   renderAll();
+}
+
+export async function refreshDraftForBossChange() {
+  if (!initialized) return;
+  if (Object.keys(getLineupIds()).length > 0) {
+    await refreshChemistry();
+  } else {
+    renderAll();
+  }
 }

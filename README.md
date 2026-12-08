@@ -2,7 +2,7 @@
 
 Juego web de baloncesto NBA en el que drafteas un quinteto titular histórico por franquicia y década (desde 1980 hasta hoy) para superar el récord de **73-9** de los Golden State Warriors 2015-16 en temporada regular y derrotarlos después en unas Finales al mejor de 7 con crónicas en periódico retro (*The Courtside Chronicle*).
 
-> **Estado actual:** Fase 6 — Experiencia completa hasta *The Courtside Chronicle* (Draft + Temporada 82P + Finales BO7 + periódico retro descargable en PNG con OpenRouter y fallback local en el puerto `8003`).
+> **Estado actual:** Fase 7 (Completa) — Experiencia integral en el puerto `8003`: Draft por ruleta (1980–hoy), Temporada regular de 82 partidos + Montecarlo, Finales BO7, *The Courtside Chronicle* descargable en PNG y **Modo Pesadilla** desbloqueable vs. Golden State Warriors 2016-17.
 
 ---
 
@@ -118,8 +118,8 @@ better-than-73-9/
 - **Fase 3:** Motor de ruleta sin comodines, química explicable por ablación ML, matchup contra jefes y simulación Montecarlo calibrada.
 - **Fase 4:** Acto 1 en frontend (ruleta animada, placas 3D de equipos, cartas de jugador, 5 slots y medidor de química en vivo).
 - **Fase 5:** Actos 2 y 3 (temporada regular, histograma, Finales partido a partido).
-- **Fase 6:** *The Courtside Chronicle* (plantillas fallback, OpenRouter estricto, maquetación retro y descarga PNG). *(Actual)*
-- **Fase 7:** Modo Pesadilla (GSW 2016-17), pulido visual y pruebas completas.
+- **Fase 6:** *The Courtside Chronicle* (plantillas fallback, OpenRouter estricto, maquetación retro y descarga PNG).
+- **Fase 7:** Modo Pesadilla (GSW 2016-17), favicon, pulido visual y pruebas completas. *(Actual · Completada)*
 
 ---
 
